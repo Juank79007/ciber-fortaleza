@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ciber-Fortaleza · Quiz de 3 minutos para jugar en equipo</title>
+<meta name="claude:search" content="Juego de preguntas tipo Freerice para jugar en grupo: cada ronda dura 3 minutos y se elige tema entre ciberseguridad, Navidad por el mundo, cine y series, historia de Accenture e historia del mundo, Europa y España. Cada tema cambia el fondo, la tipografía y los dibujos animados. Al terminar se ve el total de aciertos y el top 5 del grupo.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Fredoka:wght@500;600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1EDFF; --surface:#FFFFFF; --ink:#1F1750; --muted:#5B5683; --line:#D8D0FA; --dot:#DDD5FB; --soft:#EEE9FF;
+  --c1:#F2476E; --c2:#FFB800; --c3:#0F9D82; --c4:#6C4DF6; --c1ink:#fff; --c2ink:#1F1750; --c3ink:#fff; --c4ink:#fff;
+  --ok:#0E9F6E; --ok-bg:#DCF8EC; --bad:#D6344F; --bad-bg:#FFE4E9;
+  --accent:#6C4DF6; --accent-ink:#fff; --edge:#1F1750; --on-bg:#1F1750;
+  --hfont:Fredoka,"Trebuchet MS",system-ui,sans-serif;
+  --page-bg:linear-gradient(#F1EDFF,#F1EDFF); --page-img:radial-gradient(#DDD5FB 2px,transparent 2px); --page-size:26px 26px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#150F33; --surface:#231A52; --ink:#F3EFFF; --muted:#B5ADE0; --line:#3B2F7A; --dot:#201847; --soft:#2D2263;
+    --c1:#FF6B8B; --c2:#FFC933; --c3:#2FD1AE; --c4:#9A82FF; --c1ink:#2A0A14; --c3ink:#06251E; --c4ink:#150F33;
+    --ok:#3DDC9B; --ok-bg:#12382F; --bad:#FF7B91; --bad-bg:#46182B;
+    --accent:#9A82FF; --accent-ink:#150F33; --edge:#B5A8FF; --on-bg:#F3EFFF;
+    --page-bg:linear-gradient(#150F33,#150F33); --page-img:radial-gradient(#201847 2px,transparent 2px);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#150F33; --surface:#231A52; --ink:#F3EFFF; --muted:#B5ADE0; --line:#3B2F7A; --dot:#201847; --soft:#2D2263;
+  --c1:#FF6B8B; --c2:#FFC933; --c3:#2FD1AE; --c4:#9A82FF; --c1ink:#2A0A14; --c3ink:#06251E; --c4ink:#150F33;
+  --ok:#3DDC9B; --ok-bg:#12382F; --bad:#FF7B91; --bad-bg:#46182B;
+  --accent:#9A82FF; --accent-ink:#150F33; --edge:#B5A8FF; --on-bg:#F3EFFF;
+  --page-bg:linear-gradient(#150F33,#150F33); --page-img:radial-gradient(#201847 2px,transparent 2px);
+  color-scheme:dark;
+}
+
+/* ===== Temas de cada cuestionario (paletas propias, coherentes de principio a fin) ===== */
+:root[data-topic="navidad"]{
+  --bg:#0B1B3A; --surface:#FFFBF2; --ink:#3B0D12; --muted:#7A4A4F; --line:#E7CFC2; --soft:#FBEBDD;
+  --c1:#C62828; --c2:#F2B01E; --c3:#2E7D32; --c4:#1565C0; --c1ink:#fff; --c2ink:#3B0D12; --c3ink:#fff; --c4ink:#fff;
+  --ok:#2E7D32; --ok-bg:#DDF3DE; --bad:#C62828; --bad-bg:#FFE0DD;
+  --accent:#C62828; --accent-ink:#fff; --edge:#3B0D12; --on-bg:#FFFBF2;
+  --hfont:"Mountains of Christmas","Trebuchet MS",serif;
+  --page-bg:linear-gradient(#0B1B3A,#16356B 70%,#24508F); --page-img:none; --page-size:auto;
+  color-scheme:light;
+}
+:root[data-topic="cine"]{
+  --bg:#1A0A12; --surface:#2A1622; --ink:#FFF3E0; --muted:#D9B9A8; --line:#5B2B3E; --soft:#38202F;
+  --c1:#FF4D6D; --c2:#FFC93C; --c3:#35D0BA; --c4:#A78BFA; --c1ink:#2A0A14; --c2ink:#2A1622; --c3ink:#062520; --c4ink:#1B1033;
+  --ok:#3DDC9B; --ok-bg:#133A30; --bad:#FF7B91; --bad-bg:#4A1A2C;
+  --accent:#FFC93C; --accent-ink:#2A1622; --edge:#FFC93C; --on-bg:#FFF3E0;
+  --hfont:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --page-bg:radial-gradient(ellipse at 50% 0%,#3A1224,#1A0A12 70%); --page-img:none; --page-size:auto;
+  color-scheme:dark;
+}
+:root[data-topic="accenture"]{
+  --bg:#F4EEFB; --surface:#FFFFFF; --ink:#1B0A33; --muted:#5E4A7E; --line:#DCCBF3; --soft:#F1E7FC;
+  --c1:#A100FF; --c2:#7500C0; --c3:#460073; --c4:#2B2B33; --c1ink:#fff; --c2ink:#fff; --c3ink:#fff; --c4ink:#fff;
+  --ok:#0E9F6E; --ok-bg:#DCF8EC; --bad:#D6344F; --bad-bg:#FFE4E9;
+  --accent:#A100FF; --accent-ink:#fff; --edge:#460073; --on-bg:#1B0A33;
+  --hfont:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --page-bg:linear-gradient(160deg,#FBF8FF,#EBDDFB); --page-img:none; --page-size:auto;
+  color-scheme:light;
+}
+:root[data-topic="historia"]{
+  --bg:#E9D7AA; --surface:#FCF4DD; --ink:#3A2410; --muted:#7A5A33; --line:#CDB07A; --soft:#F3E4BB;
+  --c1:#9C2F2F; --c2:#B7791F; --c3:#3D6B4F; --c4:#2F4F7F; --c1ink:#fff; --c2ink:#fff; --c3ink:#fff; --c4ink:#fff;
+  --ok:#2F6B45; --ok-bg:#DCEFD9; --bad:#9C2F2F; --bad-bg:#F6D9D0;
+  --accent:#7A2E1F; --accent-ink:#FFF6DF; --edge:#3A2410; --on-bg:#3A2410;
+  --hfont:Cinzel,"Times New Roman",serif;
+  --page-bg:radial-gradient(ellipse at 50% 30%,#F4E7BF,#E3CD97 70%,#D3B97C); --page-img:none; --page-size:auto;
+  color-scheme:light;
+}
+:root[data-topic="ciber"]{ --page-img:radial-gradient(var(--dot) 2px,transparent 2px); }
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; min-height:100vh; background-color:var(--bg); background-image:var(--page-img),var(--page-bg); background-size:var(--page-size),auto; background-attachment:fixed;
+  color:var(--on-bg); font-family:Nunito,"Segoe UI",system-ui,sans-serif; font-weight:500; line-height:1.5}
+h1,h2,h3,.fred{font-family:var(--hfont); font-weight:600; line-height:1.12; margin:0}
+:root[data-topic="cine"] h1,:root[data-topic="cine"] h2,:root[data-topic="cine"] .tnum,:root[data-topic="cine"] .qtext,:root[data-topic="cine"] .big{letter-spacing:.03em; font-weight:400}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+#scene{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+.wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:16px 18px 190px}
+
+/* Cabecera */
+.top{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 0 18px; position:relative}
+.top::after{content:""; position:absolute; left:0; right:0; bottom:0; height:6px; border-radius:6px;
+  background:linear-gradient(90deg,var(--c1) 0 25%,var(--c2) 25% 50%,var(--c3) 50% 75%,var(--c4) 75% 100%)}
+.brand{display:flex; align-items:center; gap:10px; font:700 1.3rem var(--hfont); color:var(--on-bg)}
+.brand .logo{width:42px; height:42px; display:grid; place-items:center; font-size:1.5rem; background:var(--accent); border-radius:14px; box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.grow{flex:1}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; background:var(--surface); color:var(--ink); border:2px solid var(--line); font-weight:800; font-size:.92rem}
+.code{letter-spacing:.14em; font-family:Fredoka,sans-serif; font-weight:700}
+
+/* Botones */
+.btn{border:0; cursor:pointer; padding:12px 20px; border-radius:16px; font:700 1.02rem var(--hfont); background:var(--accent); color:var(--accent-ink);
+  box-shadow:0 5px 0 rgba(0,0,0,.3); transition:transform .08s, box-shadow .08s}
+:root[data-topic="cine"] .btn,:root[data-topic="cine"] .tnum{font-size:1.2rem; letter-spacing:.05em}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.btn[disabled]{opacity:.5; cursor:not-allowed; transform:none}
+.btn.c1{background:var(--c1); color:var(--c1ink)} .btn.c3{background:var(--c3); color:var(--c3ink)} .btn.c2{background:var(--c2); color:var(--c2ink)}
+.btn.ghost{background:var(--surface); color:var(--ink); border:2px solid var(--line); box-shadow:0 4px 0 var(--line); padding:8px 14px; font-size:.92rem}
+.btn.big{font-size:1.2rem; padding:14px 28px}
+
+/* Inicio */
+.home{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:32px; align-items:center; padding-top:26px}
+.hero h1{font-size:clamp(2.3rem,6vw,3.8rem); color:var(--on-bg)}
+.hero p.lead{font-size:1.15rem; max-width:46ch; color:var(--muted); font-weight:700; margin:14px 0 0}
+.tiles{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.tile{padding:8px 14px; border-radius:14px; font-weight:800; background:var(--surface); color:var(--ink); border:2px solid var(--line)}
+.tile:nth-child(1){border-color:var(--c1)} .tile:nth-child(2){border-color:var(--c2)} .tile:nth-child(3){border-color:var(--c3)} .tile:nth-child(4){border-color:var(--c4)} .tile:nth-child(5){border-color:var(--c1)}
+.panel,.card{position:relative; background:var(--surface); color:var(--ink); border:3px solid var(--edge); border-radius:26px; padding:22px; box-shadow:0 8px 0 var(--edge)}
+.panel h2{font-size:1.4rem; margin-bottom:12px}
+.field{display:block; margin:0 0 14px}
+.field>span,.lab{display:block; font-weight:800; font-size:.9rem; margin-bottom:6px}
+.input{width:100%; padding:12px 14px; border-radius:14px; border:3px solid var(--line); background:var(--soft); color:var(--ink); font-weight:700}
+.input:focus{border-color:var(--accent); outline:none}
+.avatars{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+.av{aspect-ratio:1; border-radius:14px; border:3px solid var(--line); background:var(--soft); font-size:1.5rem; cursor:pointer; display:grid; place-items:center; padding:0}
+.av[aria-pressed="true"]{border-color:var(--accent); transform:scale(1.08); background:var(--surface)}
+.row2{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end; margin-bottom:12px}
+.row2 .field{margin:0}
+.sep{display:flex; align-items:center; gap:10px; color:var(--muted); font-weight:800; margin:6px 0 14px}
+.sep::before,.sep::after{content:""; height:3px; flex:1; background:var(--line); border-radius:3px}
+.netchip{margin-top:14px; font-size:.88rem; font-weight:800; color:var(--muted)}
+.msg{margin:0 0 14px; padding:10px 14px; border-radius:14px; background:var(--soft); font-weight:700}
+.msg.err{background:var(--bad-bg); color:var(--bad)}
+.invite{margin:0 0 14px; padding:12px 14px; border-radius:16px; background:var(--soft); border:3px dashed var(--accent); font-weight:800}
+
+/* Lobby: elegir tema */
+.hello{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:8px 16px; margin:22px 0 18px}
+.hello h2{font-size:clamp(1.5rem,4vw,2.1rem); color:var(--on-bg)}
+.hello p{margin:4px 0 0; font-weight:700; color:var(--on-bg); opacity:.85}
+.team{padding:6px 14px; border-radius:999px; background:var(--surface); color:var(--ink); border:2px solid var(--line); font-weight:800}
+.tgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px}
+.tcard{--tb:#fff; --ti:#222; --tc:#6C4DF6; --tf:inherit; text-align:left; padding:18px; border-radius:24px; border:3px solid var(--tc); background:var(--tb); color:var(--ti);
+  box-shadow:0 7px 0 var(--tc); cursor:pointer; display:grid; gap:6px; transition:transform .1s, box-shadow .1s}
+.tcard:hover{transform:translateY(-3px); box-shadow:0 10px 0 var(--tc)}
+.tcard:active{transform:translateY(3px); box-shadow:0 3px 0 var(--tc)}
+.tcard .em{width:58px; height:58px; border-radius:18px; display:grid; place-items:center; font-size:2rem; background:var(--tc)}
+.tcard h3{font:700 1.35rem var(--tf); margin-top:6px}
+.tcard p{margin:0; font-weight:700; opacity:.85}
+.tcard .best{font-weight:800; font-size:.88rem; margin-top:4px; opacity:.9}
+.tcard .go{margin-top:8px; font:700 1rem var(--tf); color:var(--tc)}
+.toppanel{margin-top:26px}
+.toppanel h2{font-size:1.3rem; margin-bottom:12px}
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.tab{padding:6px 12px; border-radius:999px; border:2px solid var(--line); background:var(--soft); color:var(--ink); font-weight:800; cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+
+/* Intro y juego */
+.intro{max-width:640px; margin:24px auto 0; text-align:center}
+.intro .bigemoji{font-size:4rem; line-height:1}
+.intro h1{font-size:clamp(2rem,6vw,3rem); margin:10px 0 6px}
+.intro ul{list-style:none; padding:0; margin:16px 0 20px; display:grid; gap:8px; text-align:left}
+.intro li{padding:10px 14px; border-radius:14px; background:var(--soft); font-weight:700}
+.gamewrap{max-width:760px; margin:0 auto}
+.timer{display:flex; align-items:center; gap:14px; margin:14px 0 16px; padding:10px 16px; border-radius:20px; background:var(--surface); color:var(--ink); border:3px solid var(--edge)}
+.tnum{font:700 2rem var(--hfont); font-variant-numeric:tabular-nums; min-width:3.2ch}
+.tbar{flex:1; height:16px; border-radius:10px; background:var(--soft); border:3px solid var(--line); overflow:hidden}
+.tfill{height:100%; width:100%; background:var(--ok); transition:width .25s linear, background .3s}
+.timer.warn .tfill{background:var(--c2)} .timer.danger .tfill{background:var(--bad)} .timer.danger .tnum{color:var(--bad); animation:throb .6s ease-in-out infinite alternate}
+@keyframes throb{to{transform:scale(1.12)}}
+.stats{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-weight:800; background:var(--soft); border:2px solid var(--line)}
+.qtext{font:600 clamp(1.3rem,3.4vw,1.75rem) var(--hfont); line-height:1.25; margin:4px 0 18px}
+.opts{display:grid; gap:12px}
+.opt{--c:var(--c1); --ci:var(--c1ink); display:flex; gap:14px; align-items:center; text-align:left; width:100%; padding:12px 16px; border-radius:18px;
+  border:3px solid var(--c); background:var(--surface); color:var(--ink); box-shadow:0 5px 0 var(--c); cursor:pointer; font-weight:800; font-size:1.02rem; line-height:1.3;
+  transition:transform .08s, box-shadow .08s}
+.opt:nth-child(2){--c:var(--c2); --ci:var(--c2ink)} .opt:nth-child(3){--c:var(--c3); --ci:var(--c3ink)} .opt:nth-child(4){--c:var(--c4); --ci:var(--c4ink)}
+.opt .k{flex:none; width:38px; height:38px; border-radius:12px; background:var(--c); color:var(--ci); display:grid; place-items:center; font:700 1.15rem var(--hfont)}
+.opt:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 7px 0 var(--c)}
+.opt:active:not(:disabled){transform:translateY(3px); box-shadow:0 2px 0 var(--c)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok); background:var(--ok-bg); box-shadow:0 5px 0 var(--ok)}
+.opt.ok .k{background:var(--ok); color:#fff}
+.opt.bad{border-color:var(--bad); background:var(--bad-bg); box-shadow:0 5px 0 var(--bad)}
+.opt.bad .k{background:var(--bad); color:#fff}
+.opt.dim{opacity:.5; box-shadow:none; transform:translateY(5px)}
+.fb{margin-top:16px; min-height:8px}
+.fbcard{border-radius:18px; padding:12px 16px; border:3px solid var(--ok); background:var(--ok-bg); color:var(--ink)}
+.fbcard.miss{border-color:var(--bad); background:var(--bad-bg)}
+.fbcard strong{font:600 1.15rem var(--hfont)}
+.fbcard p{margin:6px 0 0; font-weight:700}
+.fbcard .btn{margin-top:10px; padding:8px 16px; font-size:.95rem}
+.pop{position:absolute; right:22px; top:14px; font:700 1.8rem var(--hfont); color:var(--ok); pointer-events:none; animation:pop 1s ease-out forwards}
+@keyframes pop{from{opacity:1; transform:translateY(0) scale(.8)} to{opacity:0; transform:translateY(-46px) scale(1.25)}}
+
+/* Resultados */
+.results{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; margin-top:20px}
+.score{text-align:center}
+.score .big{font:700 clamp(4.2rem,15vw,7rem) var(--hfont); line-height:1; color:var(--accent)}
+:root[data-topic="cine"] .score .big{color:var(--c2)}
+.score .of{font-weight:800; font-size:1.1rem}
+.score .acc{height:16px; border-radius:10px; background:var(--soft); border:3px solid var(--line); overflow:hidden; margin:14px 0 6px}
+.score .acc i{display:block; height:100%; background:var(--ok); width:0; transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.badge{display:inline-block; margin:10px 0 0; padding:6px 14px; border-radius:999px; background:var(--c2); color:var(--c2ink); font-weight:800}
+.score .actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px}
+.list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.prow{display:grid; grid-template-columns:34px 44px minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 10px; border-radius:16px; background:var(--soft); border:2px solid var(--line)}
+.prow.me{border-color:var(--accent); background:var(--surface)}
+.rank{font:700 1.1rem var(--hfont); text-align:center}
+.bubble{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem; background:var(--bc)}
+.pname{font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pmeta{font-size:.8rem; font-weight:700; color:var(--muted)}
+.pscore{font:700 1.2rem var(--hfont); text-align:right}
+.gap{text-align:center; color:var(--muted); font-weight:800; letter-spacing:.3em}
+.empty{padding:14px; border-radius:16px; background:var(--soft); font-weight:700; text-align:center}
+.card h2{font-size:1.3rem; margin-bottom:12px}
+details.review{margin-top:16px; background:var(--soft); border-radius:16px; padding:10px 14px}
+details.review summary{cursor:pointer; font-weight:800}
+details.review ul{margin:10px 0 0; padding-left:18px}
+details.review li{margin:6px 0; font-weight:700}
+.note{margin:0 0 16px; padding:10px 14px; border-radius:14px; background:var(--surface); color:var(--ink); border:2px solid var(--c2); font-weight:800}
+.hint{margin:10px 0 0; color:var(--muted); font-weight:700; font-size:.92rem}
+
+/* Efectos */
+#toast{position:fixed; left:50%; top:calc(env(safe-area-inset-top,0px) + 16px); transform:translate(-50%,-140%); z-index:60; padding:12px 20px; border-radius:18px;
+  background:var(--surface); color:var(--ink); border:3px solid var(--edge); font:600 1.1rem var(--hfont); transition:transform .4s cubic-bezier(.2,.9,.3,1); max-width:92vw; text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:55}
+.confetti i{position:absolute; top:-16px; width:10px; height:16px; border-radius:3px; animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
+
+/* ===== Escenas animadas de fondo ===== */
+#scene svg{display:block}
+.fl{position:absolute; bottom:-12vh; animation:rise linear infinite; opacity:.55}
+@keyframes rise{0%{transform:translateY(0) rotate(0)} 100%{transform:translateY(-125vh) rotate(25deg)}}
+/* Navidad */
+.snow i{position:absolute; top:-12px; background:#fff; border-radius:50%; animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate(50px,108vh)}}
+.stars i{position:absolute; width:3px; height:3px; border-radius:50%; background:#FFF6C8; animation:twinkle 2.5s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2; transform:scale(.6)}}
+.moon{position:absolute; top:7vh; right:8vw; width:70px; height:70px; border-radius:50%; background:#FFF6D8; box-shadow:0 0 40px 10px rgba(255,246,216,.35), inset -14px -6px 0 #E9DDB5}
+.sleigh{position:absolute; top:12vh; left:0; width:min(44vw,300px); animation:fly 28s linear infinite}
+.sleigh svg{width:100%; height:auto; animation:bob 2.2s ease-in-out infinite}
+@keyframes fly{from{transform:translateX(-340px)} to{transform:translateX(112vw)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.hills{position:absolute; left:0; right:0; bottom:0}
+.hills svg{width:100%; height:auto}
+.tree{position:absolute; left:2vw; bottom:0; width:min(22vw,190px)}
+.tree .star{transform-box:fill-box; transform-origin:center; animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.tree .l1{animation:blink 1.2s infinite} .tree .l2{animation:blink 1.2s .4s infinite} .tree .l3{animation:blink 1.2s .8s infinite}
+@keyframes blink{50%{opacity:.2}}
+.santa{position:absolute; right:3vw; bottom:0; width:min(18vw,150px)}
+.santa .wave{transform-origin:92px 112px; animation:wave 1.1s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)} to{transform:rotate(14deg)}}
+/* Cine */
+.curtain{position:absolute; top:0; bottom:0; width:min(9vw,110px); background:repeating-linear-gradient(90deg,#7A0F23 0 14px,#A3152F 14px 26px,#5E0A1A 26px 34px); box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.curtain.l{left:0; border-radius:0 0 60% 0/0 0 12% 0} .curtain.r{right:0; border-radius:0 0 0 60%/0 0 0 12%}
+.valance{position:absolute; top:0; left:0; right:0; height:44px; background:#8E1228; box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.valance::after{content:""; position:absolute; left:0; right:0; top:100%; height:20px; background:radial-gradient(circle at 20px 0,#8E1228 19px,transparent 20px) 0 0/40px 20px repeat-x}
+.beam{position:absolute; top:40px; width:34vw; height:92vh; background:linear-gradient(to bottom,rgba(255,243,200,.26),transparent 85%); clip-path:polygon(46% 0,54% 0,100% 100%,0 100%); transform-origin:50% 0; animation:sweep 7s ease-in-out infinite alternate}
+.beam.b1{left:12vw} .beam.b2{right:12vw; animation-direction:alternate-reverse; animation-duration:9s}
+@keyframes sweep{from{transform:rotate(-11deg)} to{transform:rotate(11deg)}}
+.strip{position:absolute; left:0; right:0; bottom:0; height:50px; background:#0C0C0C;
+  background-image:repeating-linear-gradient(90deg,transparent 0 16px,#FFF3E0 16px 30px),repeating-linear-gradient(90deg,transparent 0 16px,#FFF3E0 16px 30px);
+  background-size:100% 8px,100% 8px; background-position:0 6px,0 36px; background-repeat:no-repeat; animation:film 5s linear infinite}
+.strip::after{content:""; position:absolute; left:0; right:0; top:16px; height:20px; background:repeating-linear-gradient(90deg,#4A3232 0 70px,#0C0C0C 70px 78px); animation:frames 5s linear infinite}
+@keyframes film{to{background-position:-60px 6px,-60px 36px}}
+@keyframes frames{to{background-position:-78px 0}}
+.clap{position:absolute; left:min(11vw,130px); bottom:50px; width:min(17vw,130px)}
+.clap .stick{transform-origin:10px 40px; animation:clap 3.2s ease-in-out infinite}
+@keyframes clap{0%,76%,100%{transform:rotate(-24deg)} 84%{transform:rotate(0)}}
+.popcorn{position:absolute; right:min(11vw,130px); bottom:50px; width:min(15vw,115px)}
+.popcorn .p{animation:hop 1.4s ease-in-out infinite} .popcorn .p:nth-child(2n){animation-delay:.35s} .popcorn .p:nth-child(3n){animation-delay:.7s}
+@keyframes hop{50%{transform:translateY(-9px)}}
+/* Accenture */
+.blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.5; animation:drift2 20s ease-in-out infinite alternate}
+.blob.b1{width:46vw; height:46vw; left:-10vw; top:-10vw; background:#C98BFF} .blob.b2{width:40vw; height:40vw; right:-8vw; bottom:-10vw; background:#A100FF; animation-delay:-8s; opacity:.35}
+@keyframes drift2{to{transform:translate(8vw,6vh) scale(1.1)}}
+.chev{position:absolute; bottom:-14vh; animation:chevrise linear infinite}
+@keyframes chevrise{0%{transform:translate(0,0); opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{transform:translate(90px,-125vh); opacity:0}}
+/* Historia */
+.sun{position:absolute; top:5vh; right:6vw; width:min(24vw,170px)}
+.sun .rays{transform-origin:100px 100px; animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute; height:34px; border-radius:40px; background:rgba(255,255,255,.55); filter:blur(2px); animation:cloud linear infinite}
+.cloud::before,.cloud::after{content:""; position:absolute; background:inherit; border-radius:50%}
+.cloud::before{width:44px; height:44px; left:14px; top:-20px} .cloud::after{width:58px; height:58px; left:50px; top:-28px}
+@keyframes cloud{from{transform:translateX(-200px)} to{transform:translateX(112vw)}}
+.compass{position:absolute; left:3vw; top:14vh; width:min(18vw,130px); opacity:.5}
+.compass .needle{transform-origin:60px 60px; animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-25deg)} 35%{transform:rotate(30deg)} 60%{transform:rotate(-8deg)}}
+.skyline{position:absolute; left:0; right:0; bottom:0}
+.skyline svg{width:100%; height:auto}
+
+@media (max-width:900px){
+  .home,.results{grid-template-columns:1fr; gap:22px}
+  .tree{width:30vw; opacity:.8} .santa{width:24vw}
+}
+@media (max-width:480px){
+  .wrap{padding:10px 12px 170px}
+  .card,.panel{padding:16px; border-radius:22px}
+  .avatars{grid-template-columns:repeat(4,1fr)}
+  .tgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important; animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<div class="wrap" id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+
+/* ====== CONFIGURACIÓN: rellenar una sola vez con los datos de Supabase ====== */
+var SB_URL="https://keckvxjyaszhttvhldbi.supabase.co";      /* ejemplo: https://abcdefgh.supabase.co */
+var SB_KEY="sb_publishable_UtCk0ZCi7hwoOoJFwEDbZQ_7lRtjWjR";        /* la «publishable key» o «anon key» */
+/* ============================================================================ */
+var CYBER_BANK={
+1:[
+ {q:"¿Cuál de estas contraseñas es la más segura?",a:"Mi-gato-come-pizza-a-las-3am!",w:["123456","qwerty","Tu nombre y fecha de nacimiento"],e:"La longitud manda: una frase larga e impredecible es más difícil de adivinar que una palabra corta con un número."},
+ {q:"¿Qué es el phishing?",a:"Un engaño por correo o mensaje para robar datos",w:["Un virus que borra el disco duro","Un tipo de firewall","Una copia de seguridad en la nube"],e:"El phishing suplanta a una entidad de confianza para que entregues contraseñas, tarjetas u otros datos."},
+ {q:"¿Qué significan las siglas 2FA?",a:"Autenticación de dos factores",w:["Segundo firewall activo","Doble antivirus","Acceso rápido doble"],e:"Pide algo que sabes (contraseña) más algo que tienes o eres (código, llave, huella)."},
+ {q:"Te llega un correo: “Tu cuenta se bloqueará en 10 minutos, haz clic aquí”. ¿Qué haces?",a:"Desconfiar, no hacer clic y reportarlo",w:["Hacer clic rápido para evitar el bloqueo","Reenviarlo a todo el equipo","Responder con tu contraseña"],e:"La urgencia artificial es una señal clásica de phishing. Reporta el correo al equipo de seguridad."},
+ {q:"¿Qué indica el candado junto a la dirección de un sitio web?",a:"Que la conexión con el sitio va cifrada",w:["Que el sitio es 100% confiable","Que el sitio no tiene virus","Que es una página oficial"],e:"HTTPS protege los datos en tránsito, pero un sitio fraudulento también puede tener candado."},
+ {q:"¿Para qué sirve un antivirus?",a:"Para detectar y eliminar software malicioso",w:["Para acelerar internet","Para crear contraseñas","Para cifrar el WiFi"],e:"Es una capa de protección más, no una garantía total: conviene mantenerlo actualizado."},
+ {q:"¿Qué debes hacer con las actualizaciones de seguridad?",a:"Instalarlas cuanto antes",w:["Ignorarlas, solo molestan","Instalarlas una vez al año","Desinstalarlas si el equipo va lento"],e:"Muchas corrigen vulnerabilidades que los atacantes ya conocen y explotan."},
+ {q:"¿Es buena idea usar la misma contraseña en varias cuentas?",a:"No: si se filtra una, caen todas",w:["Sí, así no se olvida","Sí, si es muy larga","Sí, si cambias solo un número"],e:"Los atacantes prueban contraseñas filtradas en otros servicios (credential stuffing)."},
+ {q:"Encuentras un USB en el estacionamiento de la oficina. ¿Qué haces?",a:"No lo conectas y se lo entregas a TI o Seguridad",w:["Lo conectas para ver de quién es","Lo conectas en un equipo viejo","Lo formateas y lo usas"],e:"Los USB abandonados son un truco conocido para infectar equipos."},
+ {q:"¿Qué es el malware?",a:"Software diseñado para dañar o infiltrarse en un sistema",w:["Un tipo de monitor","Un programa de edición de fotos","Una red social"],e:"Incluye virus, troyanos, ransomware, spyware y más."},
+ {q:"En una red WiFi pública, ¿qué conviene hacer?",a:"Evitar cuentas sensibles o usar una VPN",w:["Entrar a la banca sin problema","Compartir carpetas con todos","Desactivar el antivirus"],e:"Cualquiera en esa red podría intentar espiar el tráfico o montar un punto de acceso falso."},
+ {q:"¿Qué es una copia de seguridad (backup)?",a:"Una copia de tus datos guardada aparte para poder recuperarla",w:["Un programa que bloquea hackers","Una contraseña de repuesto","Un cable de respaldo"],e:"Es tu mejor defensa frente a ransomware o fallos: la regla 3-2-1 es un buen punto de partida."}
+],
+2:[
+ {q:"¿Qué es el ransomware?",a:"Malware que cifra tus archivos y exige un rescate",w:["Un programa que acelera el equipo","Un ataque que satura un sitio con tráfico","Un correo con publicidad"],e:"Los backups fuera de línea y las actualizaciones reducen mucho su impacto."},
+ {q:"¿Qué es un ataque DDoS?",a:"Saturar un servicio con tráfico hasta dejarlo sin respuesta",w:["Robar contraseñas por teléfono","Cifrar un disco duro","Instalar un keylogger"],e:"Busca la indisponibilidad del servicio, no robar datos."},
+ {q:"¿Qué es la ingeniería social?",a:"Manipular a las personas para que revelen información o den acceso",w:["Programar redes sociales","Un tipo de cifrado","Diseñar redes de oficina"],e:"Ataca al factor humano: confianza, urgencia, autoridad o curiosidad."},
+ {q:"¿Qué hace una VPN?",a:"Crea un túnel cifrado entre tu equipo y otra red",w:["Elimina virus automáticamente","Duplica la velocidad de internet","Bloquea todo el spam"],e:"Protege el tráfico en tránsito, pero no te vuelve anónimo ni te protege del malware."},
+ {q:"¿Qué es un keylogger?",a:"Un programa que registra lo que escribes en el teclado",w:["Un gestor de contraseñas","Un tipo de firewall","Una llave USB de seguridad"],e:"Puede capturar contraseñas y mensajes. Otra razón para usar 2FA."},
+ {q:"El “smishing” es un tipo de phishing que llega por…",a:"SMS o mensajes de texto",w:["Llamadas de voz","Correo postal","Fax"],e:"Si es por voz se llama vishing; si es por código QR, quishing."},
+ {q:"¿Para qué sirve un gestor de contraseñas?",a:"Para generar y guardar contraseñas únicas y fuertes",w:["Para adivinar contraseñas ajenas","Para cifrar el WiFi","Para borrar cookies"],e:"Solo recuerdas una contraseña maestra, y cada cuenta tiene la suya."},
+ {q:"¿Qué es un firewall?",a:"Un sistema que filtra el tráfico de red permitido y bloqueado",w:["Un programa de edición","Una copia de seguridad","Un antivirus para móviles"],e:"Aplica reglas para decidir qué conexiones entran y salen."},
+ {q:"¿Qué dice el principio de mínimo privilegio?",a:"Cada usuario debe tener solo los permisos que necesita",w:["Todos deben ser administradores","Usar la contraseña más corta posible","Eliminar usuarios cada mes"],e:"Si una cuenta se compromete, el daño queda limitado."},
+ {q:"¿Cuál de estos es un segundo factor más robusto?",a:"Una llave de seguridad física o una app autenticadora",w:["Una pregunta secreta","Una segunda contraseña igual a la primera","El mismo correo de recuperación"],e:"Los códigos por SMS ayudan, pero las llaves y apps autenticadoras resisten mejor el phishing."},
+ {q:"¿Qué es el spear phishing?",a:"Phishing dirigido a una persona u organización concreta",w:["Phishing masivo sin objetivo","Phishing por llamada","Un tipo de antivirus"],e:"Usa datos reales del objetivo (cargo, proyectos, jefe) para parecer creíble."},
+ {q:"¿Qué es un certificado TLS/SSL?",a:"Una credencial digital que permite conexiones cifradas y valida la identidad de un sitio",w:["Un tipo de virus","Una contraseña de WiFi","Un permiso para instalar apps"],e:"Lo emite una autoridad certificadora y es la base del HTTPS."}
+],
+3:[
+ {q:"¿Qué es una inyección SQL?",a:"Insertar código SQL malicioso en un campo para manipular la base de datos",w:["Hacer una copia de la base de datos","Cifrar las tablas","Un tipo de backup incremental"],e:"Se previene con consultas parametrizadas y validación de entradas."},
+ {q:"¿Qué es XSS (Cross-Site Scripting)?",a:"Inyectar scripts maliciosos en páginas que verán otros usuarios",w:["Duplicar un sitio web","Saturar un servidor","Romper el cifrado WiFi"],e:"El navegador de la víctima ejecuta el script como si fuera del sitio legítimo."},
+ {q:"¿En qué consiste un ataque man-in-the-middle?",a:"El atacante intercepta o altera la comunicación entre dos partes",w:["Un empleado se lleva un equipo","Se prueban miles de contraseñas","Se instala ransomware"],e:"El cifrado y los certificados válidos dificultan este tipo de ataque."},
+ {q:"¿Qué es un ataque de fuerza bruta?",a:"Probar combinaciones hasta acertar la contraseña",w:["Cortar un cable de red","Engañar a alguien por teléfono","Instalar un troyano"],e:"Se frena con contraseñas largas, bloqueo tras intentos fallidos y 2FA."},
+ {q:"¿Qué se guarda en lugar de la contraseña real en un sistema bien diseñado?",a:"Su hash, calculado con una función unidireccional",w:["La contraseña cifrada con una clave reversible","Un código 2FA","La contraseña en texto plano pero oculta"],e:"Un hash no se puede “descifrar”: solo se compara el hash de lo que escribes con el guardado."},
+ {q:"¿Qué significa “zero-day”?",a:"Una vulnerabilidad desconocida para el fabricante, sin parche disponible",w:["Un ataque que dura un día","Un virus que se activa a medianoche","Un antivirus gratuito"],e:"No hay “días” para corregirla: se explota antes de que exista solución."},
+ {q:"¿Para qué sirve añadir una “sal” (salt) antes de calcular el hash de una contraseña?",a:"Evitar ataques con tablas precalculadas (rainbow tables)",w:["Comprimir la contraseña","Hacerla más corta","Enviarla por correo de forma segura"],e:"Con sal, dos usuarios con la misma contraseña tienen hashes distintos."},
+ {q:"¿Qué busca la segmentación de red?",a:"Dividir la red en zonas para limitar el movimiento de un atacante",w:["Unir todas las redes en una","Duplicar el ancho de banda","Apagar los switches"],e:"Si una zona cae, el resto queda protegido por controles entre segmentos."},
+ {q:"¿Qué es un SIEM?",a:"Una plataforma que centraliza y correlaciona logs para detectar incidentes",w:["Un antivirus portátil","Un protocolo de cifrado","Un navegador seguro"],e:"Permite ver patrones sospechosos que en un solo log pasarían desapercibidos."},
+ {q:"¿Cuál es la diferencia entre cifrado simétrico y asimétrico?",a:"El simétrico usa una sola clave; el asimétrico, un par de clave pública y privada",w:["El simétrico usa clave pública y privada; el asimétrico, una sola","El simétrico no necesita clave","Ambos usan siempre la misma clave pública"],e:"En la práctica se combinan: el asimétrico intercambia la clave y el simétrico cifra los datos."},
+ {q:"¿Qué hace un ataque de pharming?",a:"Redirige a la víctima a un sitio falso aunque escriba la URL correcta",w:["Cifra los archivos del usuario","Envía SMS fraudulentos","Roba USB de la oficina"],e:"Suele manipular DNS o el archivo hosts del equipo."},
+ {q:"¿Qué es un honeypot?",a:"Un sistema señuelo para atraer atacantes y estudiar sus técnicas",w:["Un servidor de copias","Un gestor de contraseñas","Un firewall de hardware"],e:"Todo acceso a él es sospechoso por definición, lo que facilita la detección."}
+],
+4:[
+ {q:"En la tríada CIA de la seguridad de la información, ¿qué significan las siglas?",a:"Confidencialidad, Integridad y Disponibilidad",w:["Control, Identidad y Acceso","Cifrado, Inspección y Auditoría","Cuentas, Intrusión y Alertas"],e:"Casi todo control de seguridad protege al menos uno de estos tres pilares."},
+ {q:"¿Qué es el framework MITRE ATT&CK?",a:"Una base de conocimiento de tácticas y técnicas usadas por atacantes",w:["Un antivirus empresarial","Un protocolo de VPN","Una certificación ISO"],e:"Se usa para mapear detecciones, ejercicios de red team y análisis de incidentes."},
+ {q:"¿Qué recoge el OWASP Top 10?",a:"Los diez riesgos más críticos de seguridad en aplicaciones web",w:["Los 10 mejores antivirus","Las 10 contraseñas más usadas","Los 10 países con más ciberataques"],e:"Es una referencia clave para el desarrollo seguro."},
+ {q:"¿Qué es el movimiento lateral (lateral movement)?",a:"Desplazarse entre sistemas dentro de una red tras el acceso inicial",w:["Cambiar de proveedor de internet","Una actualización paralela","Mover archivos a la nube"],e:"La segmentación y el mínimo privilegio lo dificultan."},
+ {q:"¿Qué principio sigue una arquitectura Zero Trust?",a:"Nunca confiar y siempre verificar, aunque la petición venga de dentro",w:["Confiar en todo lo que esté dentro de la VPN","Verificar solo al inicio de la jornada","Confiar en dispositivos corporativos sin comprobarlos"],e:"La ubicación en la red deja de ser prueba de confianza."},
+ {q:"¿En qué consiste un ataque pass-the-hash?",a:"Usar el hash robado de una contraseña para autenticarse sin conocerla",w:["Enviar la contraseña por correo","Crackear una clave WiFi","Cambiar el hash de un archivo"],e:"Por eso proteger credenciales en memoria y limitar cuentas privilegiadas es tan importante."},
+ {q:"¿Qué es CVSS?",a:"Un sistema estándar para puntuar la severidad de las vulnerabilidades",w:["Un protocolo de correo","Una base de datos de contraseñas","Un algoritmo de cifrado"],e:"Da una puntuación de 0 a 10 que ayuda a priorizar parches."},
+ {q:"¿Qué es un ataque a la cadena de suministro (supply chain)?",a:"Comprometer a un proveedor o componente de software para llegar a sus clientes",w:["Robar camiones de reparto","Saturar un almacén","Cambiar de proveedor de hosting"],e:"Casos como SolarWinds muestran el alcance que puede tener."},
+ {q:"¿Qué es CSRF?",a:"Forzar a un usuario autenticado a ejecutar acciones no deseadas en una web",w:["Un cifrado de red","Una copia de seguridad","Un tipo de servidor DNS"],e:"Se mitiga con tokens anti-CSRF y cookies SameSite."},
+ {q:"¿Cuál es el objetivo del red teaming?",a:"Simular ataques reales para evaluar la detección y la respuesta",w:["Instalar antivirus en toda la empresa","Auditar nóminas","Redactar políticas de privacidad"],e:"Mide a las personas, los procesos y la tecnología, no solo la lista de vulnerabilidades."},
+ {q:"¿Qué es el DNS spoofing?",a:"Falsificar respuestas DNS para redirigir el tráfico a sitios maliciosos",w:["Acelerar las consultas DNS","Cifrar el tráfico DNS","Eliminar un dominio"],e:"DNSSEC y DNS sobre HTTPS ayudan a reducir este riesgo."},
+ {q:"¿Qué busca la defensa en profundidad?",a:"Usar varias capas de controles para que el fallo de una no comprometa todo",w:["Tener un único firewall muy potente","Proteger solo el perímetro","Eliminar todos los registros (logs)"],e:"Como un castillo: foso, muralla, torre y guardias; ninguna capa es perfecta."}
+]};
+
+var NAVIDAD=[
+ {q:"En Cataluña, ¿qué es el “Tió de Nadal” al que los niños golpean con palos?",a:"Un tronco que “caga” regalos",w:["Un muñeco de nieve que reparte dulces","Un villancico tradicional","Un pastel navideño"],e:"Los niños lo “alimentan” y le cantan; el día de Navidad el tronco “caga” turrones y regalos."},
+ {q:"¿Cómo se llama la figura del belén catalán que aparece en cuclillas haciendo sus necesidades?",a:"El caganer",w:["El pastorcillo dormido","El tamborilero","El ángel anunciador"],e:"Es una figura típica de los belenes de Cataluña y simboliza la buena suerte y la fertilidad de la tierra."},
+ {q:"¿Qué carbonero reparte los regalos en Nochebuena en el País Vasco y Navarra?",a:"Olentzero",w:["El Tió","Papá Noel","El Apalpador"],e:"Según la tradición, baja de la montaña la noche del 24 de diciembre."},
+ {q:"¿Qué personaje gallego, un carbonero gigante, reparte castañas y toca la barriga de los niños?",a:"O Apalpador",w:["Olentzero","El Tió","Sinterklaas"],e:"Comprueba si los niños han comido bien durante el año."},
+ {q:"¿Qué día se celebra el Sorteo Extraordinario de la Lotería de Navidad?",a:"El 22 de diciembre",w:["El 24 de diciembre","El 1 de enero","El 6 de enero"],e:"Los niños del Colegio de San Ildefonso cantan los números, y “el Gordo” es el premio más esperado."},
+ {q:"¿Qué se toma al ritmo de las campanadas en Nochevieja en España?",a:"12 uvas",w:["12 lentejas","7 granadas","3 turrones"],e:"Cada uva representa un mes del año y se come a lo largo de las doce campanadas."},
+ {q:"¿Qué dulce se come en España el 6 de enero, Día de Reyes?",a:"El roscón de Reyes",w:["El panettone","El turrón de Jijona","La torrija"],e:"Esconde una sorpresa y un haba: quien la encuentra suele pagar el roscón."},
+ {q:"¿Qué se hace tradicionalmente el 28 de diciembre en España y Latinoamérica?",a:"Gastar bromas (Día de los Santos Inocentes)",w:["Quemar muñecos","Encender velitas","Comer doce uvas"],e:"Es el equivalente al April Fools’ Day anglosajón."},
+ {q:"¿Qué localidad andaluza es famosa por sus polvorones y mantecados?",a:"Estepa (Sevilla)",w:["Ronda (Málaga)","Ubrique (Cádiz)","Baeza (Jaén)"],e:"Sus fábricas son un clásico de la Navidad española."},
+ {q:"¿Qué plato se come en Cataluña el 26 de diciembre, día de Sant Esteve?",a:"Canelones",w:["Paella","Cocido madrileño","Fabada"],e:"Tradicionalmente se preparan con las sobras de la carne de Navidad."},
+ {q:"¿Qué canto medieval, Patrimonio Inmaterial de la UNESCO, se interpreta en Mallorca en Nochebuena?",a:"El Cant de la Sibil·la",w:["La jota navideña","El Misteri d’Elx","El Salve rociero"],e:"Se canta en la misa del Gallo en iglesias mallorquinas."},
+ {q:"¿Qué plato, envuelto en hojas de plátano, es imprescindible en la Navidad venezolana?",a:"La hallaca",w:["El pastel de choclo","La empanada gallega","El tamal oaxaqueño"],e:"Lleva masa de maíz, guiso, aceitunas y pasas, y se ata con pabilo."},
+ {q:"En Caracas, ¿qué hacen muchas personas en diciembre para ir a las misas de aguinaldo?",a:"Ir en patines",w:["Ir a caballo","Ir en bicicleta","Ir en barca"],e:"Es una costumbre muy caraqueña que se mantiene hasta hoy."},
+ {q:"¿Qué es el “vitel toné” que se sirve en muchas mesas argentinas en Navidad?",a:"Ternera fría con salsa de atún",w:["Un postre de dulce de leche","Un asado de cordero","Una sopa de verduras"],e:"Se come frío porque en Argentina la Navidad cae en pleno verano."},
+ {q:"¿Qué ocurre a las 12 de la noche del 24 de diciembre en Argentina?",a:"Se brinda con sidra y se lanzan fuegos artificiales",w:["Se rompe una piñata","Se comen doce uvas","Se queman muñecos"],e:"Además suele acompañarse con pan dulce."},
+ {q:"En Marruecos, ¿qué Año Nuevo tradicional de mediados de enero es festivo oficial desde 2023?",a:"El Año Nuevo amazigh (Yennayer)",w:["El Año Nuevo chino","El Año Nuevo copto","El Nowruz persa"],e:"Marruecos reconoció esta fiesta de la cultura amazigh como día festivo oficial en 2023."},
+ {q:"¿Qué se quema la noche del 31 de diciembre en Ecuador?",a:"Muñecos del “Año Viejo”",w:["Árboles de Navidad","Cartas a los Reyes","Pinos de papel"],e:"Despiden el año que termina, con sus males, y reciben el nuevo."},
+ {q:"En Ecuador, ¿quiénes son las “viudas” del Año Viejo?",a:"Hombres disfrazados de viudas que bailan y piden monedas",w:["Mujeres que reparten dulces","Cantantes del Pase del Niño","Personajes fijos del belén"],e:"Lloran, en broma, la “muerte” del año que se va."},
+ {q:"¿Qué se enciende en Colombia la noche del 7 de diciembre, en el Día de las Velitas?",a:"Velas y farolitos",w:["Fuegos artificiales","Hogueras de San Juan","Estrellas de papel"],e:"Marca el inicio informal de la Navidad en el país."},
+ {q:"¿Cuántas noches dura la tradición mexicana de las posadas?",a:"9 noches (del 16 al 24 de diciembre)",w:["3 noches","12 noches","40 noches"],e:"Recuerdan la búsqueda de alojamiento de María y José antes del nacimiento de Jesús."},
+ {q:"¿Cuántas puntas tiene la piñata navideña clásica mexicana?",a:"Siete",w:["Tres","Cinco","Doce"],e:"Según la tradición, simbolizan los siete pecados capitales."},
+ {q:"¿Cómo llaman en Chile a Papá Noel?",a:"Viejito Pascuero",w:["San Nicolás","Tata Noel","Don Navidad"],e:"En Navidad también se toma “cola de mono”, una bebida típica chilena."},
+ {q:"¿Qué dulce acompaña al chocolate caliente en la Navidad peruana?",a:"El panetón",w:["El roscón","El alfajor de maicena","El turrón de Doña Pepa"],e:"El panetón se regala y se come en muchas casas en diciembre."},
+ {q:"¿Quién es la Befana, que trae regalos a los niños italianos?",a:"Una bruja buena que llega en la noche del 5 al 6 de enero",w:["La esposa de Papá Noel","Un duende del taller","Un ángel con alas de nieve"],e:"Deja dulces a los niños buenos y carbón a los traviesos."},
+ {q:"¿Qué dulce milanés en forma de cúpula es símbolo de la Navidad italiana?",a:"El panettone",w:["La cassata","El tiramisú","La panna cotta"],e:"Lleva frutas confitadas y pasas."},
+ {q:"En Italia y en España, ¿qué prenda se estrena en Nochevieja para atraer la buena suerte?",a:"Ropa interior roja",w:["Calcetines verdes","Un gorro amarillo","Un pañuelo azul"],e:"El rojo se asocia con la fortuna y el amor."},
+ {q:"¿En qué país nació la tradición de decorar un árbol de Navidad dentro de casa?",a:"Alemania",w:["Estados Unidos","Italia","Suecia"],e:"Desde allí se extendió por Europa y el mundo en el siglo XIX."},
+ {q:"¿Desde qué país cuenta la tradición holandesa que llega Sinterklaas en barco?",a:"España",w:["Italia","Turquía","Finlandia"],e:"Llega a mediados de noviembre y reparte los regalos la noche del 5 de diciembre."},
+ {q:"¿Qué criatura cornuda acompaña a San Nicolás en Austria y el sur de Alemania?",a:"El Krampus",w:["El Grinch","El Tió","Olentzero"],e:"Castiga a los niños traviesos; el 5 de diciembre se celebran desfiles de Krampus."},
+ {q:"¿Qué regalo es tradicional en Nochebuena en Islandia?",a:"Libros",w:["Calcetines de lana","Velas","Pescado ahumado"],e:"Se conoce como “Jólabókaflóð”, el diluvio de libros de Navidad."},
+ {q:"¿Qué país es famoso por empezar a celebrar la Navidad ya en septiembre?",a:"Filipinas",w:["Finlandia","Canadá","Polonia"],e:"Los meses que terminan en “-ber” marcan el inicio de la temporada."},
+ {q:"¿Qué plato de comida rápida es tradición navideña en Japón?",a:"El pollo frito de KFC",w:["Las hamburguesas","La pizza de pepperoni","Los tacos"],e:"Una campaña publicitaria de los años setenta lo convirtió en costumbre."},
+ {q:"¿En qué país se compuso el villancico “Noche de paz” en 1818?",a:"Austria",w:["Alemania","Inglaterra","Estados Unidos"],e:"Se estrenó en una iglesia de la localidad de Oberndorf."},
+ {q:"¿Quién montó el primer belén viviente, en 1223?",a:"San Francisco de Asís",w:["Santo Tomás de Aquino","San Nicolás","Carlos III"],e:"Lo hizo en la localidad italiana de Greccio."},
+ {q:"¿Cuándo celebra la Navidad la Iglesia ortodoxa rusa?",a:"El 7 de enero",w:["El 25 de diciembre","El 1 de enero","El 6 de enero"],e:"Usa el calendario juliano para sus fiestas religiosas."},
+ {q:"¿Qué ciudad finlandesa se presenta como la casa oficial de Papá Noel?",a:"Rovaniemi",w:["Helsinki","Oslo","Estocolmo"],e:"Está en Laponia, justo en el Círculo Polar Ártico."},
+ {q:"¿Qué pescado protagoniza la cena de Nochebuena (Consoada) en Portugal?",a:"El bacalao",w:["El salmón","La merluza","El atún"],e:"Suele servirse con patatas, col y huevo cocido."},
+ {q:"¿Cómo suele celebrarse la Navidad en Australia?",a:"Con barbacoa y playa, porque es verano",w:["Con nieve y trineos","Con una cena de pavo en la montaña","Con una procesión de linternas"],e:"Como en Argentina o Chile, la Navidad cae en pleno verano austral."},
+ {q:"¿Qué reciben, según la broma tradicional española, los niños que se portan mal en Reyes?",a:"Carbón",w:["Ceniza","Un limón","Sal"],e:"Hoy se vende carbón dulce de azúcar en muchas pastelerías."}
+];
+
+var CINE=[
+ {q:"¿Quién dirigió Titanic (1997)?",a:"James Cameron",w:["Steven Spielberg","Ridley Scott","Christopher Nolan"],e:"También dirigió Avatar, otro gran éxito de taquilla."},
+ {q:"¿Qué película surcoreana fue la primera de habla no inglesa en ganar el Óscar a Mejor Película (2020)?",a:"Parásitos",w:["Oldboy","Train to Busan","La doncella"],e:"La dirigió Bong Joon-ho."},
+ {q:"¿Quién interpreta a Jack Sparrow en Piratas del Caribe?",a:"Johnny Depp",w:["Orlando Bloom","Brad Pitt","Geoffrey Rush"],e:"El personaje se inspiró en parte en Keith Richards."},
+ {q:"¿Qué actor da vida a El Profesor en La casa de papel?",a:"Álvaro Morte",w:["Pedro Alonso","Miguel Herrán","Jaime Lorente"],e:"Pedro Alonso interpreta a Berlín."},
+ {q:"¿En qué pueblo ficticio de Indiana transcurre Stranger Things?",a:"Hawkins",w:["Sunnydale","Twin Peaks","Derry"],e:"La serie se ambienta en los años ochenta."},
+ {q:"¿Qué casa de Juego de Tronos tiene como emblema un dragón de tres cabezas?",a:"Targaryen",w:["Stark","Lannister","Baratheon"],e:"Daenerys pertenece a esta casa."},
+ {q:"¿Quién dirigió la trilogía cinematográfica de El Señor de los Anillos?",a:"Peter Jackson",w:["George Lucas","Guillermo del Toro","Tim Burton"],e:"Se rodó íntegramente en Nueva Zelanda."},
+ {q:"En Matrix, ¿qué píldora toma Neo para descubrir la verdad?",a:"La roja",w:["La azul","La verde","La blanca"],e:"La azul le habría devuelto a su vida normal."},
+ {q:"¿En qué película de Star Wars se revela que Darth Vader es el padre de Luke?",a:"El Imperio contraataca",w:["Una nueva esperanza","El retorno del Jedi","La venganza de los Sith"],e:"Es uno de los giros más famosos de la historia del cine."},
+ {q:"¿Cómo se llama la cafetería donde se reúnen los protagonistas de Friends?",a:"Central Perk",w:["Cheers","Luke’s Diner","MacLaren’s"],e:"Su sofá naranja es icónico."},
+ {q:"¿En qué ciudad viven Los Simpson?",a:"Springfield",w:["Shelbyville","Quahog","South Park"],e:"Hay muchas ciudades llamadas Springfield en Estados Unidos, y la serie no dice en cuál está."},
+ {q:"¿Qué profesión tiene Walter White al comienzo de Breaking Bad?",a:"Profesor de química",w:["Abogado","Médico","Policía"],e:"Después se convierte en fabricante de metanfetamina."},
+ {q:"¿A qué casa de Hogwarts pertenece Harry Potter?",a:"Gryffindor",w:["Slytherin","Ravenclaw","Hufflepuff"],e:"El Sombrero Seleccionador casi lo envió a Slytherin."},
+ {q:"¿Cómo se llama el vaquero protagonista de Toy Story?",a:"Woody",w:["Buzz","Rex","Jessie"],e:"Buzz Lightyear es el guardián espacial."},
+ {q:"¿Qué coche es la máquina del tiempo en Regreso al futuro?",a:"Un DeLorean",w:["Un Mustang","Un Volkswagen Escarabajo","Un Cadillac"],e:"Necesita alcanzar 88 millas por hora para viajar en el tiempo."},
+ {q:"¿Quién dirigió Jurassic Park (1993)?",a:"Steven Spielberg",w:["George Lucas","James Cameron","Robert Zemeckis"],e:"Está basada en la novela de Michael Crichton."},
+ {q:"¿Qué película de Pedro Almodóvar ganó el Óscar a Mejor Película Extranjera?",a:"Todo sobre mi madre",w:["Volver","Mujeres al borde de un ataque de nervios","Dolor y gloria"],e:"Años después, Hable con ella le dio el Óscar al mejor guion original."},
+ {q:"¿Qué película de Alejandro Amenábar ganó el Óscar a Mejor Película de Habla no Inglesa?",a:"Mar adentro",w:["Los otros","Tesis","Ágora"],e:"Javier Bardem protagoniza la historia de Ramón Sampedro."},
+ {q:"¿Qué director dirigió varios episodios de la primera temporada de Miércoles (Wednesday)?",a:"Tim Burton",w:["Guillermo del Toro","Wes Anderson","Quentin Tarantino"],e:"Jenna Ortega interpreta a Miércoles Addams."},
+ {q:"¿De qué país es la serie El juego del calamar?",a:"Corea del Sur",w:["Japón","China","Tailandia"],e:"Se convirtió en uno de los mayores éxitos de Netflix."},
+ {q:"¿Cómo se llaman los premios más importantes del cine español?",a:"Premios Goya",w:["Premios Max","Premios Feroz","Premios Cervantes"],e:"Los entrega la Academia de las Artes y las Ciencias Cinematográficas de España."},
+ {q:"¿Qué significa “Hakuna Matata” en El Rey León?",a:"No hay problema, sin preocupaciones",w:["Larga vida al rey","Hogar, dulce hogar","Cuidado con las hienas"],e:"Es una expresión del suajili."},
+ {q:"¿Cómo se llama la reina de Arendelle con poderes de hielo en Frozen?",a:"Elsa",w:["Anna","Moana","Rapunzel"],e:"Anna es su hermana pequeña."},
+ {q:"¿En qué luna transcurre Avatar (2009)?",a:"Pandora",w:["Endor","Naboo","Titán"],e:"Allí viven los na’vi."},
+ {q:"¿Qué actor interpreta a Máximo en Gladiator (2000)?",a:"Russell Crowe",w:["Mel Gibson","Brad Pitt","Gerard Butler"],e:"Ganó el Óscar a Mejor Actor por este papel."},
+ {q:"¿Quién dirigió Pulp Fiction?",a:"Quentin Tarantino",w:["Martin Scorsese","David Fincher","Stanley Kubrick"],e:"Ganó la Palma de Oro en Cannes en 1994."},
+ {q:"¿Qué serie española sigue a la familia Alcántara desde 1968?",a:"Cuéntame cómo pasó",w:["Aquí no hay quien viva","Los Serrano","Médico de familia"],e:"Se emite desde 2001 y recorre la historia reciente de España."},
+ {q:"¿En qué colegio ficticio transcurre la serie española Élite?",a:"Las Encinas",w:["Hogwarts","El Liceo","Los Pinos"],e:"Es un colegio de élite en la Sierra de Madrid."},
+ {q:"¿Qué película ganó el Óscar a Mejor Película en la ceremonia de 2024?",a:"Oppenheimer",w:["Barbie","Pobres criaturas","Los que se quedan"],e:"La dirigió Christopher Nolan y se estrenó el mismo día que Barbie."},
+ {q:"En Origen (Inception), ¿qué objeto usa Cobb para saber si está soñando?",a:"Una peonza (su tótem)",w:["Un reloj","Un dado","Una moneda"],e:"Si la peonza no deja de girar, sigue en un sueño."},
+ {q:"¿Cómo se llama el pequeño personaje verde de The Mandalorian?",a:"Grogu",w:["Yoda","Chewbacca","Wicket"],e:"Es de la misma especie que Yoda, pero no es él."},
+ {q:"¿Quién dirigió El Padrino (1972)?",a:"Francis Ford Coppola",w:["Martin Scorsese","Brian De Palma","Sidney Lumet"],e:"Marlon Brando ganó el Óscar a Mejor Actor por su papel de Vito Corleone."},
+ {q:"¿Qué animal acompaña a Shrek en sus aventuras?",a:"Un burro",w:["Un caballo","Un perro","Un lobo"],e:"Se llama Asno (Donkey) y lo interpreta Eddie Murphy en la versión original."},
+ {q:"¿Quién creó la serie Los Simpson?",a:"Matt Groening",w:["Seth MacFarlane","Trey Parker","Mike Judge"],e:"Puso a los personajes los nombres de su propia familia."},
+ {q:"¿Cómo se llama el tío de Peter Parker (Spider-Man)?",a:"Ben",w:["Harry","Norman","Otto"],e:"Su frase “un gran poder conlleva una gran responsabilidad” marca al héroe."},
+ {q:"¿Dónde debe destruirse el Anillo Único en El Señor de los Anillos?",a:"En el Monte del Destino",w:["En Rivendel","En Minas Tirith","En Isengard"],e:"Es el único lugar donde fue forjado."}
+];
+
+var ACN=[
+ {q:"¿Cómo se llamaba Accenture antes de adoptar su nombre actual?",a:"Andersen Consulting",w:["Arthur Consulting","Andersen & Partners","Deloitte Andersen"],e:"Era la división de consultoría de Arthur Andersen; el 1 de enero de 2001 pasó a llamarse Accenture."},
+ {q:"¿De qué firma de auditoría y consultoría procede Accenture?",a:"Arthur Andersen",w:["PwC","KPMG","Ernst & Young"],e:"Arthur Andersen se fundó en Chicago en 1913."},
+ {q:"¿En qué ciudad nació la firma matriz Arthur Andersen?",a:"Chicago",w:["Nueva York","Boston","Dublín"],e:"Por eso Accenture tiene raíces estadounidenses, aunque su sede legal esté en Irlanda."},
+ {q:"¿En qué año se constituyó Andersen Consulting como unidad separada de Arthur Andersen?",a:"1989",w:["1913","1975","2001"],e:"Por eso 1989 se considera el año de fundación de la compañía actual."},
+ {q:"¿Qué significa el nombre Accenture, según quien lo propuso?",a:"“Accent on the future” (acento en el futuro)",w:["“Access to the future”","“Action for tomorrow”","“Accurate venture”"],e:"La ganadora entre unas 2.700 propuestas internas."},
+ {q:"¿Desde qué oficina propuso Kim Petersen el nombre Accenture?",a:"Oslo (Noruega)",w:["Dublín","Chicago","Madrid"],e:"Era empleado de la oficina de Oslo."},
+ {q:"¿En qué año empezó oficialmente a llamarse Accenture?",a:"2001",w:["1989","1999","2005"],e:"Fue el 1 de enero de 2001."},
+ {q:"¿Por qué tuvo que cambiar de nombre Andersen Consulting?",a:"Por el acuerdo de separación con Arthur Andersen tras un arbitraje",w:["Por una fusión con IBM","Por una demanda de Microsoft","Por cambiar de sede"],e:"Rompió lazos con Arthur Andersen en 2000 y pagó 1.200 millones de dólares."},
+ {q:"¿En qué mes y año salió Accenture a bolsa?",a:"Julio de 2001",w:["Enero de 2001","Septiembre de 1999","Marzo de 2009"],e:"Fue el 19 de julio de 2001, en la Bolsa de Nueva York."},
+ {q:"¿Con qué símbolo cotiza Accenture en la Bolsa de Nueva York?",a:"ACN",w:["ACC","ANC","ACT"],e:"Cotiza en la NYSE y forma parte del S&P 100."},
+ {q:"¿Dónde está la sede de Accenture?",a:"Dublín, Irlanda",w:["Chicago, EE. UU.","Nueva York, EE. UU.","Londres, Reino Unido"],e:"Es una empresa irlandesa de origen estadounidense."},
+ {q:"¿En qué año trasladó Accenture su domicilio social de Bermudas a Irlanda?",a:"2009",w:["1999","2015","2019"],e:"Desde entonces es Accenture plc."},
+ {q:"¿Cuál es el país de origen de Accenture?",a:"Estados Unidos",w:["Irlanda","Reino Unido","Noruega"],e:"Nació en Chicago, dentro de Arthur Andersen."},
+ {q:"¿Quién es la CEO global de Accenture desde septiembre de 2019?",a:"Julie Sweet",w:["Pierre Nanterme","Joe Forehand","George Shaheen"],e:"Antes dirigió Accenture en Norteamérica."},
+ {q:"¿Qué CEO francés dirigió Accenture entre 2011 y 2019?",a:"Pierre Nanterme",w:["William Green","George Shaheen","David Rowland"],e:"Dejó el cargo en enero de 2019 por motivos de salud."},
+ {q:"¿Quién fue CEO de Accenture justo antes de Pierre Nanterme?",a:"William D. Green",w:["Joe Forehand","Julie Sweet","Mercedes Oblanca"],e:"Estuvo al frente de la compañía desde 2004."},
+ {q:"¿Desde qué año está presente Accenture en España?",a:"1965",w:["1975","1989","2001"],e:"En 2025 cumplió 60 años en el país."},
+ {q:"¿Qué aniversario celebró Accenture en España en 2025?",a:"60 años",w:["25 años","40 años","100 años"],e:"Llegó a España en 1965."},
+ {q:"¿Cuántas personas trabajan en Accenture España, aproximadamente?",a:"Unas 18.000",w:["Unas 3.000","Unas 8.000","Unas 40.000"],e:"La cifra ronda las 18.000 personas, según la propia compañía."},
+ {q:"¿Cuántos profesionales tiene Accenture en todo el mundo, aproximadamente?",a:"Más de 800.000",w:["Unos 80.000","Unos 250.000","Unos 2 millones"],e:"Cerró el año fiscal 2026 con unos 814.000 profesionales."},
+ {q:"¿Cuánto facturó Accenture en el año fiscal 2026?",a:"Unos 74.000 millones de dólares",w:["Unos 7.400 millones de dólares","Unos 14.000 millones de dólares","Unos 740.000 millones de dólares"],e:"Concretamente, 74.200 millones, con un crecimiento de en torno al 5 % en moneda local."},
+ {q:"¿Cuándo termina el año fiscal de Accenture?",a:"El 31 de agosto",w:["El 31 de diciembre","El 30 de junio","El 31 de marzo"],e:"El año fiscal 2026 terminó el 31 de agosto de 2026."},
+ {q:"¿En cuántos países presta servicios Accenture a sus clientes, aproximadamente?",a:"Más de 120",w:["Unos 30","Unos 60","Más de 300"],e:"Cuenta con más de 200 oficinas en todo el mundo."},
+ {q:"¿Qué empresa creó Accenture con Microsoft en el año 2000?",a:"Avanade",w:["Kyndryl","Pivotal","Thoughtworks"],e:"Es una empresa conjunta especializada en tecnología Microsoft."},
+ {q:"¿Cómo se llama hoy la antigua Accenture Interactive?",a:"Accenture Song",w:["Accenture Beat","Accenture Pulse","Accenture Studio"],e:"Se dedica a marketing, creatividad y experiencia de cliente."},
+ {q:"¿Qué agencia de publicidad adquirió Accenture Interactive en 2019?",a:"Droga5",w:["Ogilvy","Wieden+Kennedy","Publicis Sapient"],e:"Es una agencia creativa con sede en Nueva York."},
+ {q:"¿Con qué operación tecnológica se relacionan los orígenes de la consultoría de Arthur Andersen en los años cincuenta?",a:"Ayudar a General Electric a instalar un ordenador UNIVAC I",w:["Crear el primer buscador web","Inventar la hoja de cálculo","Desarrollar el primer teléfono móvil"],e:"Se considera uno de los primeros usos comerciales de un ordenador en EE. UU."},
+ {q:"¿Qué símbolo aparece sobre la “t” en el logotipo de Accenture?",a:"Un símbolo “mayor que” (>)",w:["Un círculo","Un triángulo","Una flecha hacia abajo"],e:"Simboliza el avance hacia adelante."},
+ {q:"¿De qué color es el logotipo de Accenture?",a:"Púrpura",w:["Azul","Verde","Naranja"],e:"El morado se asocia con la marca desde hace décadas."},
+ {q:"¿Qué tipo de empresa es Accenture?",a:"Consultora tecnológica y de servicios profesionales",w:["Fabricante de móviles","Operadora de telecomunicaciones","Cadena hotelera"],e:"Es la mayor del mundo por número de empleados."},
+ {q:"¿A qué se dedica la Fundación Accenture en España?",a:"A formar en tecnología a personas vulnerables para facilitar su empleo",w:["A financiar equipos de fútbol","A gestionar hoteles","A construir viviendas"],e:"Lleva casi 20 años desarrollando programas de empleabilidad."}
+];
+
+var HIST=[
+ {q:"¿En qué año llegó Cristóbal Colón a América?",a:"1492",w:["1453","1519","1588"],e:"Partió del puerto de Palos y llegó a las Bahamas el 12 de octubre."},
+ {q:"¿Qué civilización construyó las pirámides de Guiza?",a:"El Antiguo Egipto",w:["Mesopotamia","El Imperio romano","Los mayas"],e:"La Gran Pirámide se levantó hace unos 4.500 años."},
+ {q:"¿En qué año estalló la Revolución Francesa?",a:"1789",w:["1776","1815","1848"],e:"Comenzó con la toma de la Bastilla el 14 de julio."},
+ {q:"¿En qué año terminó la Segunda Guerra Mundial?",a:"1945",w:["1918","1939","1953"],e:"Terminó en Europa en mayo y en Asia en septiembre de 1945."},
+ {q:"¿En qué año cayó el Muro de Berlín?",a:"1989",w:["1961","1975","1991"],e:"Se había levantado en 1961."},
+ {q:"¿Qué hecho desencadenó la Primera Guerra Mundial?",a:"El asesinato del archiduque Francisco Fernando en Sarajevo",w:["El hundimiento del Titanic","La invasión de Polonia","El ataque a Pearl Harbor"],e:"Ocurrió en junio de 1914."},
+ {q:"¿En qué año cayó el Imperio romano de Occidente?",a:"476 d. C.",w:["27 a. C.","800 d. C.","1453 d. C."],e:"Se considera el fin de la Edad Antigua."},
+ {q:"¿En qué país comenzó la Revolución Industrial?",a:"Gran Bretaña",w:["Francia","Estados Unidos","Alemania"],e:"Empezó en el siglo XVIII con la máquina de vapor y la industria textil."},
+ {q:"¿Quién fue el primer emperador de Roma?",a:"Augusto",w:["Julio César","Nerón","Constantino"],e:"Gobernó desde el año 27 a. C. y fundó el Imperio."},
+ {q:"¿Qué filósofo fue maestro de Alejandro Magno?",a:"Aristóteles",w:["Platón","Sócrates","Epicuro"],e:"Fue su tutor en la corte de Macedonia."},
+ {q:"¿Quién lideró la Revolución rusa de 1917?",a:"Lenin",w:["Nicolás II","Gorbachov","Churchill"],e:"Lideró a los bolcheviques y fundó la Unión Soviética."},
+ {q:"¿Quién lideró la independencia de la India mediante la resistencia no violenta?",a:"Mahatma Gandhi",w:["Winston Churchill","Mao Zedong","Nelson Mandela"],e:"India logró la independencia del Reino Unido en 1947."},
+ {q:"¿En qué año se declaró la independencia de Estados Unidos?",a:"1776",w:["1492","1789","1812"],e:"Fue el 4 de julio de 1776."},
+ {q:"¿Quién fue el primer ser humano en pisar la Luna?",a:"Neil Armstrong",w:["Buzz Aldrin","Yuri Gagarin","John Glenn"],e:"Ocurrió el 20 de julio de 1969 con la misión Apolo 11."},
+ {q:"¿Qué civilización construyó Machu Picchu?",a:"Los incas",w:["Los aztecas","Los mayas","Los olmecas"],e:"Está en los Andes de Perú."},
+ {q:"¿Qué ciudad conquistaron los otomanos en 1453, poniendo fin al Imperio bizantino?",a:"Constantinopla",w:["Roma","Atenas","Alejandría"],e:"Hoy es Estambul."},
+ {q:"¿Quién pintó la Mona Lisa?",a:"Leonardo da Vinci",w:["Miguel Ángel","Rafael","Botticelli"],e:"Hoy se exhibe en el Museo del Louvre, en París."},
+ {q:"¿Dónde fue derrotado definitivamente Napoleón en 1815?",a:"En Waterloo",w:["En Trafalgar","En Austerlitz","En Borodino"],e:"Después fue desterrado a la isla de Santa Elena."},
+ {q:"¿Qué dos superpotencias protagonizaron la Guerra Fría?",a:"Estados Unidos y la Unión Soviética",w:["Alemania y Japón","China e India","Reino Unido y Francia"],e:"Se enfrentaron sin guerra directa entre 1947 y 1991."},
+ {q:"¿Quién inventó la imprenta de tipos móviles en Europa en el siglo XV?",a:"Johannes Gutenberg",w:["Leonardo da Vinci","Isaac Newton","Marco Polo"],e:"Su Biblia de 42 líneas es uno de los primeros libros impresos."},
+ {q:"¿Qué ciudad-estado griega era famosa por su disciplina militar?",a:"Esparta",w:["Atenas","Tebas","Corinto"],e:"Atenas, en cambio, destacó por su cultura y por la democracia."},
+ {q:"¿Qué pueblo de Mesopotamia inventó la escritura cuneiforme?",a:"Los sumerios",w:["Los egipcios","Los fenicios","Los romanos"],e:"Escribían sobre tablillas de arcilla."},
+ {q:"¿Qué reino musulmán fue el último de la península ibérica, conquistado en 1492?",a:"El reino nazarí de Granada",w:["El califato de Córdoba","El reino de Toledo","El reino de Navarra"],e:"Su último rey, Boabdil, entregó la ciudad a los Reyes Católicos."},
+ {q:"¿Qué monarcas unieron las coronas de Castilla y Aragón?",a:"Isabel I y Fernando II (los Reyes Católicos)",w:["Felipe II e Isabel de Valois","Carlos I e Isabel de Portugal","Alfonso X y Violante"],e:"Se casaron en 1469."},
+ {q:"¿Qué flota fracasó en su intento de invadir Inglaterra en 1588?",a:"La Armada Invencible",w:["La Flota de Indias","La Escuadra de Trafalgar","La Armada de Lepanto"],e:"La envió Felipe II."},
+ {q:"¿Qué batalla naval de 1571 enfrentó a la Liga Santa con el Imperio otomano?",a:"Lepanto",w:["Trafalgar","Actium","Salamina"],e:"Miguel de Cervantes combatió en ella y perdió el uso de la mano izquierda."},
+ {q:"¿Qué dinastía reinó en España con Carlos I y Felipe II?",a:"Los Habsburgo (Austrias)",w:["Los Borbones","Los Trastámara","Los omeyas"],e:"Los Borbones llegaron a España en 1700."},
+ {q:"¿Qué ocurrió en Madrid el 2 de mayo de 1808?",a:"Un levantamiento popular contra las tropas de Napoleón",w:["La proclamación de la República","El inicio de la Guerra Civil","La firma de la Constitución"],e:"Fue el inicio de la Guerra de la Independencia española."},
+ {q:"¿Cómo se conoce popularmente la Constitución española de 1812?",a:"La Pepa",w:["La Gloriosa","La Nena","La Pasionaria"],e:"Se aprobó en Cádiz el 19 de marzo, día de San José."},
+ {q:"¿Cuándo se proclamó la Segunda República Española?",a:"El 14 de abril de 1931",w:["El 18 de julio de 1936","El 6 de diciembre de 1978","El 2 de mayo de 1808"],e:"Siguió a las elecciones municipales de abril de 1931."},
+ {q:"¿Entre qué años transcurrió la Guerra Civil española?",a:"1936–1939",w:["1931–1934","1914–1918","1939–1945"],e:"Comenzó con el golpe de Estado del 18 de julio de 1936."},
+ {q:"¿Qué ocurrió en España en noviembre de 1975?",a:"Murió Franco y Juan Carlos I fue proclamado rey",w:["Se aprobó la Constitución","Se proclamó la Segunda República","España ingresó en la OTAN"],e:"Franco murió el 20 de noviembre y Juan Carlos I fue proclamado rey dos días después."},
+ {q:"¿En qué año se aprobó la Constitución española vigente?",a:"1978",w:["1975","1981","1986"],e:"Se refrendó el 6 de diciembre de 1978."},
+ {q:"¿En qué año ingresó España en la Comunidad Económica Europea?",a:"1986",w:["1978","1992","2002"],e:"Ingresó junto con Portugal."},
+ {q:"¿Qué tratado de 1957 creó la Comunidad Económica Europea?",a:"El Tratado de Roma",w:["El Tratado de Maastricht","El Tratado de Utrecht","El Tratado de Westfalia"],e:"Lo firmaron seis países, entre ellos Francia, Alemania e Italia."},
+ {q:"¿Qué tratado de 1992 creó la Unión Europea?",a:"El Tratado de Maastricht",w:["El Tratado de Roma","El Tratado de Lisboa","El Tratado de Versalles"],e:"Entró en vigor en 1993 y sentó las bases del euro."},
+ {q:"¿En qué año comenzaron a circular los billetes y monedas de euro?",a:"2002",w:["1999","1992","2008"],e:"En 1999 el euro ya existía como moneda de cuenta."},
+ {q:"¿Cuál era el lema de la Revolución Francesa?",a:"Libertad, igualdad, fraternidad",w:["Pan, paz y tierra","Dios, patria y rey","Unidos venceremos"],e:"Sigue siendo el lema de la República francesa."},
+ {q:"¿Cómo murió Julio César en el año 44 a. C.?",a:"Asesinado por senadores en los idus de marzo",w:["En batalla contra Cartago","Envenenado por Cleopatra","De anciano, en su cama"],e:"Entre los conjurados estaba Bruto."}
+];
+
+/* ================= Datos generales ================= */
+var CYBER=[].concat(CYBER_BANK[1],CYBER_BANK[2],CYBER_BANK[3],CYBER_BANK[4]);
+var ROUND=180;
+var AVATARS=["🦊","🐼","🐙","🦄","🐸","🦉","🐯","🐧","🦖","🐝","🐳","🦋"];
+var AV_COLORS=["#FFD1DB","#FFE8A3","#BFF1E4","#D9CFFF","#C4E7FF"];
+var TOPICS=[
+ {id:"ciber",name:"Ciberseguridad",emoji:"🔐",desc:"Phishing, contraseñas, malware y redes.",bank:CYBER,
+  pv:{bg:"#F1EDFF",ink:"#1F1750",c:"#6C4DF6",f:"Fredoka,sans-serif"}},
+ {id:"navidad",name:"Navidad por el mundo",emoji:"🎄",desc:"Tradiciones de las regiones de España y de otros países.",bank:NAVIDAD,
+  pv:{bg:"#FFFBF2",ink:"#3B0D12",c:"#C62828",f:"'Mountains of Christmas',serif"}},
+ {id:"cine",name:"Cine y series",emoji:"🎬",desc:"Clásicos, estrenos y series que enganchan.",bank:CINE,
+  pv:{bg:"#2A1622",ink:"#FFF3E0",c:"#FFC93C",f:"'Bebas Neue',Impact,sans-serif"}},
+ {id:"accenture",name:"Historia de Accenture",emoji:"💜",desc:"De Andersen Consulting a hoy: fechas, cifras y personas.",bank:ACN,
+  pv:{bg:"#FFFFFF",ink:"#1B0A33",c:"#A100FF",f:"'Space Grotesk',sans-serif"}},
+ {id:"historia",name:"Historia",emoji:"🏛️",desc:"Mundo, Europa y España: lo que se estudia en secundaria.",bank:HIST,
+  pv:{bg:"#FCF4DD",ink:"#3A2410",c:"#7A2E1F",f:"Cinzel,serif"}}
+];
+function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null}
+
+/* ================= Escenas animadas de fondo ================= */
+function rnd(a,b){return a+Math.random()*(b-a)}
+function floaters(list,n){
+  var s="";for(var i=0;i<n;i++){
+    s+='<span class="fl" style="left:'+rnd(0,96).toFixed(1)+'%;font-size:'+rnd(1.4,3).toFixed(1)+'rem;animation-duration:'+rnd(16,32).toFixed(1)+'s;animation-delay:-'+rnd(0,30).toFixed(1)+'s">'+list[i%list.length]+'</span>';
+  }
+  return s;
+}
+function snow(n){var s="";for(var i=0;i<n;i++){var z=rnd(3,8);s+='<i style="left:'+rnd(0,100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;opacity:'+rnd(.5,1).toFixed(2)+';animation-duration:'+rnd(7,16).toFixed(1)+'s;animation-delay:-'+rnd(0,16).toFixed(1)+'s"></i>'}return '<div class="snow">'+s+'</div>'}
+function stars(n,maxTop){var s="";for(var i=0;i<n;i++){s+='<i style="left:'+rnd(0,100).toFixed(1)+'%;top:'+rnd(0,maxTop).toFixed(1)+'%;animation-delay:-'+rnd(0,3).toFixed(1)+'s"></i>'}return '<div class="stars">'+s+'</div>'}
+var SVG_TREE='<svg viewBox="0 0 140 200"><polygon class="star" points="70,2 74,11 84,11 76,17 79,27 70,21 61,27 64,17 56,11 66,11" fill="#FFD54F"/><polygon points="70,22 104,80 36,80" fill="#2E7D32"/><polygon points="70,50 114,118 26,118" fill="#388E3C"/><polygon points="70,82 124,160 16,160" fill="#43A047"/><rect x="62" y="158" width="16" height="30" fill="#6D4C41"/><circle class="l1" cx="62" cy="58" r="4" fill="#FF5252"/><circle class="l2" cx="78" cy="70" r="4" fill="#FFEB3B"/><circle class="l3" cx="52" cy="95" r="4" fill="#40C4FF"/><circle class="l1" cx="86" cy="100" r="4" fill="#FF80AB"/><circle class="l2" cx="38" cy="140" r="4" fill="#FFEB3B"/><circle class="l3" cx="70" cy="125" r="4" fill="#FF5252"/><circle class="l1" cx="100" cy="142" r="4" fill="#40C4FF"/><rect x="6" y="168" width="30" height="22" fill="#C62828"/><rect x="19" y="168" width="4" height="22" fill="#FFD54F"/><rect x="104" y="172" width="26" height="18" fill="#1565C0"/><rect x="115" y="172" width="4" height="18" fill="#fff"/></svg>';
+var SVG_SANTA='<svg viewBox="0 0 130 190"><path d="M30 42 Q60 -6 92 40 Z" fill="#D32F2F"/><circle cx="96" cy="36" r="9" fill="#fff"/><rect x="26" y="38" width="70" height="14" rx="7" fill="#fff"/><circle cx="61" cy="64" r="20" fill="#FFD6B0"/><path d="M40 64 Q42 110 61 114 Q80 110 82 64 Q61 80 40 64Z" fill="#fff"/><circle cx="53" cy="60" r="2.6" fill="#222"/><circle cx="69" cy="60" r="2.6" fill="#222"/><circle cx="61" cy="67" r="4" fill="#F4A58A"/><path d="M52 74 Q61 80 70 74" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 112 Q61 96 92 112 L102 168 H20 Z" fill="#D32F2F"/><rect x="57" y="106" width="8" height="62" fill="#fff"/><rect x="22" y="140" width="78" height="10" fill="#222"/><rect x="54" y="138" width="14" height="14" rx="2" fill="#FFD54F"/><g class="wave"><path d="M92 114 Q114 102 114 80" stroke="#D32F2F" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="114" cy="74" r="8" fill="#fff"/></g><rect x="26" y="168" width="30" height="20" rx="6" fill="#222"/><rect x="66" y="168" width="30" height="20" rx="6" fill="#222"/></svg>';
+var SVG_SLEIGH='<svg viewBox="0 0 260 80"><ellipse cx="40" cy="46" rx="20" ry="9" fill="#6D4C41"/><circle cx="64" cy="36" r="8" fill="#6D4C41"/><circle cx="71" cy="37" r="3" fill="#FF3B3B"/><path d="M62 30 L58 16 M58 16 L52 20 M58 16 L62 12 M66 29 L70 15 M70 15 L76 18 M70 15 L68 10" stroke="#A1887F" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26 54 L22 70 M34 55 L32 71 M48 55 L52 70 M56 54 L62 68" stroke="#6D4C41" stroke-width="3" stroke-linecap="round"/><path d="M60 46 L116 52" stroke="#fff" stroke-width="1.5"/><path d="M112 40 h96 v14 q0 14 -18 14 h-62 q-16 0 -16 -14 z" fill="#D32F2F"/><path d="M106 76 h110 q12 0 12 -10" stroke="#FFD54F" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="150" cy="30" r="7" fill="#FFD6B0"/><path d="M143 28 q7 -16 15 0 z" fill="#D32F2F"/><circle cx="158" cy="19" r="3" fill="#fff"/><rect x="143" y="32" width="14" height="10" rx="4" fill="#fff"/><circle cx="196" cy="32" r="13" fill="#8D6E63"/><path d="M190 22 q6 -6 12 0" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+var SVG_HILLS='<svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120 V60 Q150 10 320 55 T640 50 T960 45 T1200 55 V120Z" fill="#DCE9F8"/><path d="M0 120 V88 Q200 52 400 82 T800 80 T1200 84 V120Z" fill="#fff"/></svg>';
+var SVG_CLAP='<svg viewBox="0 0 120 110"><rect x="10" y="44" width="100" height="58" rx="4" fill="#222"/><rect x="18" y="56" width="84" height="4" fill="#fff" opacity=".8"/><rect x="18" y="68" width="60" height="4" fill="#fff" opacity=".8"/><rect x="18" y="80" width="72" height="4" fill="#fff" opacity=".8"/><g class="stick"><rect x="10" y="26" width="100" height="16" rx="3" fill="#222"/><polygon points="22,26 36,26 28,42 14,42" fill="#fff"/><polygon points="46,26 60,26 52,42 38,42" fill="#fff"/><polygon points="70,26 84,26 76,42 62,42" fill="#fff"/><polygon points="94,26 108,26 100,42 86,42" fill="#fff"/></g></svg>';
+var SVG_POP='<svg viewBox="0 0 120 130"><circle class="p" cx="36" cy="34" r="14" fill="#FFF3C4"/><circle class="p" cx="58" cy="26" r="15" fill="#FFE9A0"/><circle class="p" cx="82" cy="34" r="14" fill="#FFF3C4"/><circle class="p" cx="46" cy="46" r="13" fill="#FFE9A0"/><circle class="p" cx="72" cy="46" r="13" fill="#FFF3C4"/><path d="M18 50 H102 L92 124 H28 Z" fill="#fff"/><path d="M30 50 L36 124 H46 L42 50Z M54 50 L56 124 H66 L66 50Z M78 50 L76 124 H86 L90 50Z" fill="#D32F2F"/></svg>';
+function sunSvg(){var r="";for(var i=0;i<12;i++){r+='<line x1="100" y1="22" x2="100" y2="6" stroke="#E0A93B" stroke-width="7" stroke-linecap="round" transform="rotate('+(i*30)+' 100 100)"/>'}return '<svg viewBox="0 0 200 200"><g class="rays">'+r+'</g><circle cx="100" cy="100" r="62" fill="#F2C14E" stroke="#E0A93B" stroke-width="4"/></svg>'}
+var SVG_COMPASS='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#7A5A33" stroke-width="4"/><circle cx="60" cy="60" r="46" fill="none" stroke="#7A5A33" stroke-width="1.5"/><path d="M60 6 V18 M60 102 V114 M6 60 H18 M102 60 H114" stroke="#7A5A33" stroke-width="4"/><g class="needle"><polygon points="60,16 66,60 54,60" fill="#9C2F2F"/><polygon points="60,104 66,60 54,60" fill="#7A5A33"/></g><circle cx="60" cy="60" r="5" fill="#3A2410"/></svg>';
+var SVG_SKY='<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax meet"><g fill="#7B5B2E" opacity=".62"><rect x="40" y="190" width="290" height="12"/><rect x="50" y="96" width="270" height="14"/><polygon points="50,96 185,48 320,96"/><rect x="62" y="110" width="20" height="80"/><rect x="108" y="110" width="20" height="80"/><rect x="154" y="110" width="20" height="80"/><rect x="200" y="110" width="20" height="80"/><rect x="246" y="110" width="20" height="80"/><rect x="292" y="110" width="20" height="80"/><polygon points="430,202 560,90 690,202"/><polygon points="620,202 720,118 820,202" opacity=".8"/><rect x="930" y="120" width="220" height="82"/><rect x="908" y="88" width="42" height="114"/><rect x="1130" y="88" width="42" height="114"/><rect x="1010" y="66" width="44" height="136"/><polygon points="908,88 929,60 950,88"/><polygon points="1130,88 1151,60 1172,88"/><polygon points="1010,66 1032,36 1054,66"/></g><g fill="#B99A5B" opacity=".9"><path d="M1170 202 V160 a20 20 0 0 0 -40 0 V202Z" transform="translate(-100 0)"/></g><rect y="202" width="1200" height="28" fill="#B99A5B"/></svg>';
+function chevrons(n){
+  var cols=["#A100FF","#7500C0","#C98BFF","#460073"],s="";
+  for(var i=0;i<n;i++){
+    var w=rnd(28,90).toFixed(0);
+    s+='<svg class="chev" viewBox="0 0 40 80" style="left:'+rnd(0,96).toFixed(1)+'%;width:'+w+'px;color:'+cols[i%cols.length]+';animation-duration:'+rnd(18,40).toFixed(1)+'s;animation-delay:-'+rnd(0,35).toFixed(1)+'s"><path d="M6 6 L34 40 L6 74" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/></svg>';
+  }
+  return s;
+}
+var SCENES={
+  home:function(){return floaters(["🔐","🎄","🎬","💜","🏛️","⭐"],14)},
+  ciber:function(){return floaters(["🔒","🛡️","🦠","🎣","🔑","💾","🕵️","📡"],16)},
+  navidad:function(){return stars(40,55)+'<div class="moon"></div><div class="sleigh">'+SVG_SLEIGH+'</div>'+snow(46)+'<div class="hills">'+SVG_HILLS+'</div><div class="tree">'+SVG_TREE+'</div><div class="santa">'+SVG_SANTA+'</div>'},
+  cine:function(){return '<div class="beam b1"></div><div class="beam b2"></div><div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div><div class="clap">'+SVG_CLAP+'</div><div class="popcorn">'+SVG_POP+'</div><div class="strip"></div>'},
+  accenture:function(){return '<div class="blob b1"></div><div class="blob b2"></div>'+chevrons(14)},
+  historia:function(){return '<div class="sun">'+sunSvg()+'</div><div class="cloud" style="top:12vh;width:120px;animation-duration:80s;animation-delay:-20s"></div><div class="cloud" style="top:26vh;width:90px;animation-duration:110s;animation-delay:-70s"></div><div class="cloud" style="top:6vh;width:140px;animation-duration:95s;animation-delay:-45s"></div><div class="compass">'+SVG_COMPASS+'</div><div class="skyline">'+SVG_SKY+'</div>'}
+};
+function setTheme(id){
+  document.documentElement.setAttribute("data-topic",id||"");
+  var sc=document.getElementById("scene");
+  sc.innerHTML=(SCENES[id||"home"]||SCENES.home)();
+}
+
+/* ================= Utilidades ================= */
+var app=document.getElementById("app");
+function $(s){return document.querySelector(s)}
+function h(tag,attrs){
+  var el=document.createElement(tag);
+  if(attrs){for(var k in attrs){var v=attrs[k]; if(v==null||v===false)continue;
+    if(k==="class")el.className=v;
+    else if(k.slice(0,2)==="on")el.addEventListener(k.slice(2),v);
+    else el.setAttribute(k,v===true?"":v);}}
+  for(var i=2;i<arguments.length;i++){append(el,arguments[i]);}
+  return el;
+}
+function append(el,kid){
+  if(kid==null||kid===false)return;
+  if(Array.isArray(kid)){kid.forEach(function(x){append(el,x)});return;}
+  el.append(kid.nodeType?kid:document.createTextNode(String(kid)));
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a}
+function num(v){return isFinite(v)?Math.max(0,Math.min(10000000,Math.floor(v))):0}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function timeout(p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej({code:"timeout"})},ms);p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
+function genCode(){var c="abcdefghjkmnpqrstuvwxyz23456789",s="";for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function normCode(s){s=String(s||"").trim().toLowerCase();if(s.indexOf("#")>-1)s=s.split("#").pop();return s.replace(/[^a-z0-9-]/g,"")}
+function avBg(av){var i=Math.max(0,AVATARS.indexOf(av));return AV_COLORS[i%AV_COLORS.length]}
+function mmss(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
+function plural(n,one,many){return n+" "+(n===1?one:many)}
+function getBest(t){try{var v=JSON.parse(load("cf2:best:"+t)||"null");return v&&isFinite(v.best)?v:null}catch(e){return null}}
+function setBest(t,best,total){save("cf2:best:"+t,JSON.stringify({best:best,total:total}))}
+
+/* ================= Estado ================= */
+var S={mode:"",netErr:null,poll:null,net:"loading",db:null,user:null,uid:null,canWrite:null,
+  name:load("cf:name")||"",avatar:load("cf:avatar")||AVATARS[0],
+  view:"home",code:null,roomName:"",scores:[],myDocs:{},unsubs:[],connTimer:null,joining:false,
+  homeMsg:null,homeErr:false,pending:null,topic:null,rankTab:"ciber",last:null,record:false};
+if(AVATARS.indexOf(S.avatar)<0)S.avatar=AVATARS[0];
+var R=null;
+
+/* ================= Conexión: claude.ai (db) o Supabase (web normal) ================= */
+function errText(e){
+  if(!e)return "error desconocido";
+  if(e.code&&String(e.code).indexOf("http_")===0){
+    var m=e.message||"";
+    try{var j=JSON.parse(m);m=j.message||(j.error&&j.error.message)||m}catch(x){}
+    return String(e.code).replace("http_","HTTP ")+" · "+String(m).slice(0,180);
+  }
+  var t=String(e.message||e);
+  if(/Failed to fetch|NetworkError|Load failed/i.test(t))return "no hay conexión con el servicio de grupos (revisa internet o si tu red lo bloquea)";
+  return t.slice(0,200);
+}
+function sbReady(){
+  var u=String(SB_URL).trim(),k=String(SB_KEY).trim();
+  return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(u)&&k.length>20&&k.indexOf("PEGA_AQUI")<0;
+}
+function sbFetch(path,opt){
+  opt=opt||{};
+  var key=String(SB_KEY).trim();
+  var hd={"apikey":key,"Accept":"application/json"};
+  if(/^eyJ/.test(key))hd["Authorization"]="Bearer "+key;
+  if(opt.body)hd["Content-Type"]="application/json";
+  if(opt.prefer)hd["Prefer"]=opt.prefer;
+  return fetch(String(SB_URL).trim().replace(/\/$/,"")+"/rest/v1/"+path,{method:opt.method||"GET",headers:hd,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
+    if(!r.ok)return r.text().then(function(t){throw {code:"http_"+r.status,message:t}});
+    if(r.status===204)return null;
+    return r.text().then(function(t){return t?JSON.parse(t):null});
+  });
+}
+function sbLoad(code){
+  var c=encodeURIComponent(code);
+  return Promise.all([
+    sbFetch("rooms?select=name&code=eq."+c),
+    sbFetch("scores?select=uid,topic,name,avatar,best,best_total,sum,plays,updated_at&code=eq."+c+"&limit=5000")
+  ]).then(function(r){
+    var room=(r[0]||[])[0];
+    var scores=(r[1]||[]).map(function(x){
+      return cleanScore({uid:x.uid,name:x.name,avatar:x.avatar,topic:x.topic,best:x.best,bestTotal:x.best_total,sum:x.sum,plays:x.plays,updatedAt:Date.parse(x.updated_at)},x.uid);
+    }).filter(Boolean);
+    return {exists:!!room,name:room?String(room.name||"Grupo").slice(0,40):null,scores:scores};
+  });
+}
+function sbCreateRoom(code,name){
+  return sbFetch("rooms",{method:"POST",body:{code:code,name:name},prefer:"return=minimal"});
+}
+function sbSave(code,res){
+  return sbFetch("rpc/submit_score",{method:"POST",body:{
+    p_code:code,p_uid:S.uid,p_topic:res.topic,p_name:S.name.trim().slice(0,20)||"Jugador",p_avatar:S.avatar,
+    p_correct:res.correct,p_answered:res.answered}});
+}
+function sbRefresh(){
+  if(!S.code||S.view==="quiz")return Promise.resolve();
+  var code=S.code;
+  return sbLoad(code).then(function(r){
+    if(S.code!==code)return;
+    S.scores=r.scores;
+    if(r.name){S.roomName=r.name;var t=$("#gtitle");if(t)t.textContent=r.name}
+    showNote(null);
+    if(S.view==="lobby"){paintTeam();paintTop()}
+    if(S.view==="results")paintRank();
+  },function(){showNote("No pude actualizar el ranking del grupo. Reintento en unos segundos.")});
+}
+function randomId(){var c="abcdefghijklmnopqrstuvwxyz0123456789",s="";for(var i=0;i<14;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function initCaps(){
+  if(typeof claude!=="undefined"&&claude&&claude.use){initClaude();return}
+  initSB();
+}
+function initSB(){
+  S.mode="sb";
+  if(!sbReady()){S.net="off";S.netErr="falta configurar la conexión (SB_URL y SB_KEY al principio del archivo)";return}
+  var uid=load("cf2:uid");
+  if(!uid||!/^[a-z0-9]{8,24}$/.test(uid)){uid=randomId();save("cf2:uid",uid)}
+  S.uid=uid;S.canWrite=true;
+  var timer=setTimeout(function(){if(S.net==="loading"){S.net="off";S.netErr="se agotó el tiempo de espera";updateNet()}},12000);
+  sbFetch("rooms?select=code&limit=1").then(function(){
+    clearTimeout(timer);S.net="ok";updateNet();if(S.view==="home")route();
+  }).catch(function(e){
+    clearTimeout(timer);S.net="off";S.netErr=errText(e);updateNet();
+  });
+}
+function initClaude(){
+  S.mode="claude";
+  var timer=setTimeout(function(){if(S.net==="loading"){S.net="off";updateNet()}},10000);
+  Promise.all([claude.use("db"),claude.use("user")]).then(function(r){
+    clearTimeout(timer);
+    var db=r[0],user=r[1];
+    if(!db||!user){S.net="off";updateNet();return}
+    S.db=db;S.user=user;
+    return Promise.resolve(user.id()).then(function(id){S.uid=id||null},function(){S.uid=null})
+      .then(function(){return Promise.resolve(user.can("data.write")).then(function(v){S.canWrite=v},function(){S.canWrite=null})})
+      .then(function(){
+        S.net=S.uid?"ok":"off";
+        updateNet();
+        if(S.view==="home")route();
+      });
+  }).catch(function(){clearTimeout(timer);S.net="off";updateNet()});
+}
+
+/* ================= Rutas por hash (el hash es el código del grupo) ================= */
+function hashCode(){
+  var raw="";try{raw=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
+  return /^[a-z0-9-]{3,40}$/.test(raw)?raw:"";
+}
+function route(){
+  var code=hashCode();
+  if(code){
+    if(S.code===code&&S.view!=="home")return;
+    if(S.code)leaveRoom();
+    S.pending=code;
+    if(S.net==="ok"&&S.name.trim()){joinRoom(code);return}
+    S.view="home";renderHome();return;
+  }
+  if(S.code){leaveRoom();goHome();return}
+  if(S.view==="home"){S.pending=null;renderHome()}
+}
+window.addEventListener("hashchange",route);
+function goHome(){stopRound();S.view="home";S.topic=null;setTheme(null);renderHome()}
+
+/* ================= Inicio ================= */
+function brand(emoji){return h("div",{class:"brand"},h("span",{class:"logo","aria-hidden":"true"},emoji||"🏰"),"Ciber-Fortaleza")}
+function renderHome(){
+  setTheme(null);
+  var inv=S.pending;
+  var nameIn=h("input",{class:"input",id:"name",maxlength:"20",placeholder:"Ej. Juanca",autocomplete:"nickname",
+    oninput:function(e){S.name=e.target.value;save("cf:name",S.name)}});
+  nameIn.value=S.name;
+  var avs=h("div",{class:"avatars",role:"group","aria-label":"Elige tu personaje"},AVATARS.map(function(a){
+    return h("button",{type:"button",class:"av","aria-pressed":a===S.avatar?"true":"false","aria-label":"Personaje "+a,
+      onclick:function(){S.avatar=a;save("cf:avatar",a);document.querySelectorAll(".av").forEach(function(b){b.setAttribute("aria-pressed",b.textContent===a?"true":"false")})}},a);
+  }));
+  var groupIn=h("input",{class:"input",id:"gname",maxlength:"30",placeholder:"Ej. Equipo Finanzas"});
+  var codeIn=h("input",{class:"input",id:"gcode",maxlength:"60",placeholder:"Ej. k7x2q9",autocapitalize:"off",autocomplete:"off"});
+  var actions;
+  if(inv){
+    actions=[
+      h("div",{class:"invite"},"🎉 Te invitaron a un grupo. Código: ",h("span",{class:"code"},inv.toUpperCase())),
+      h("button",{class:"btn big c3",id:"b-enter",type:"button",onclick:function(){if(needName())joinRoom(S.pending)}},"Entrar al grupo"),
+      h("div",{class:"sep"},"o"),
+      h("button",{class:"btn ghost",type:"button",onclick:function(){S.pending=null;if(location.hash)location.hash="";else renderHome()}},"Ir al inicio")
+    ];
+  }else{
+    actions=[
+      h("div",{class:"row2"},
+        h("label",{class:"field"},h("span",null,"Crear un grupo nuevo"),groupIn),
+        h("button",{class:"btn c1",id:"b-create",type:"button",onclick:function(){createRoom(groupIn.value)}},"Crear grupo")),
+      h("div",{class:"row2"},
+        h("label",{class:"field"},h("span",null,"Unirme con un código"),codeIn),
+        h("button",{class:"btn c3",id:"b-join",type:"button",onclick:function(){joinByCode(codeIn.value)}},"Unirme")),
+      h("div",{class:"sep"},"o"),
+      h("button",{class:"btn c2",type:"button",onclick:startSolo},"Practicar solo")
+    ];
+  }
+  app.replaceChildren(
+    h("header",{class:"top"},brand(),h("div",{class:"grow"})),
+    h("div",{class:"home"},
+      h("section",{class:"hero"},
+        h("h1",null,"Ciber-Fortaleza"),
+        h("p",{class:"lead"},"Elige un tema, responde todo lo que puedas en 3 minutos y compara tus aciertos con los de tu equipo."),
+        h("div",{class:"tiles"},TOPICS.map(function(t){return h("span",{class:"tile"},t.emoji+" "+t.name)}))),
+      h("section",{class:"panel"},
+        h("h2",null,inv?"¡Casi listo!":"Empieza a jugar"),
+        S.homeMsg?h("p",{class:"msg"+(S.homeErr?" err":""),role:"status"},S.homeMsg):null,
+        h("label",{class:"field"},h("span",null,"Tu nombre"),nameIn),
+        h("div",{class:"field"},h("span",{class:"lab"},"Tu personaje"),avs),
+        actions,
+        h("p",{class:"netchip",id:"net"}))));
+  updateNet();
+}
+function netMsg(){
+  if(S.net==="loading")return "⏳ Conectando con los grupos…";
+  if(S.net==="ok")return "✅ Grupos listos";
+  if(S.mode==="sb")return "⚠️ No pude conectar con los grupos: "+(S.netErr||"error desconocido")+". Puedes practicar solo mientras tanto.";
+  if(S.mode==="claude")return "⚠️ Los grupos solo funcionan con sesión de claude.ai. Mientras tanto puedes practicar solo.";
+  return "⚠️ Los grupos no están disponibles en esta página. Puedes practicar solo.";
+}
+function updateNet(){
+  var el=$("#net"),ok=S.net==="ok";
+  if(el)el.textContent=netMsg();
+  var c=$("#b-create"),j=$("#b-join"),e=$("#b-enter");
+  if(c)c.disabled=!(ok&&S.canWrite!==false);
+  if(j)j.disabled=!ok;
+  if(e)e.disabled=!ok;
+}
+function needName(){
+  if(S.name.trim())return true;
+  S.homeMsg="Escribe tu nombre para entrar al juego.";S.homeErr=true;renderHome();
+  var n=$("#name");if(n)n.focus();return false;
+}
+function createRoom(name){
+  if(!needName())return;
+  var code=genCode(),gname=(name||"").trim().slice(0,30)||("Equipo de "+S.name.trim());
+  var m=document.querySelector(".msg");if(m){m.textContent="Creando el grupo…";m.classList.remove("err")}
+  var p=S.mode==="sb"?sbCreateRoom(code,gname):S.db.doc("rooms/"+code).set({name:gname,createdAt:Date.now()});
+  timeout(p,12000).then(function(){
+    S.homeMsg=null;location.hash=code;
+  },function(e){
+    S.homeMsg="No pude crear el grupo. "+(S.mode==="sb"?errText(e):"Revisa que tengas permiso de Colaborador e inténtalo de nuevo.");S.homeErr=true;renderHome();
+  });
+}
+function joinByCode(v){
+  if(!needName())return;
+  var code=normCode(v);
+  if(code.length<3){S.homeMsg="Escribe el código del grupo (lo ves en la cabecera del juego).";S.homeErr=true;renderHome();return}
+  location.hash=code;
+}
+function startSolo(){
+  S.code=null;S.pending=null;S.scores=[];S.myDocs={};
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+  S.view="lobby";renderLobby();
+}
+
+/* ================= Entrar / salir de un grupo ================= */
+function joinRoom(code){
+  if(S.joining)return;S.joining=true;
+  S.homeMsg="Entrando al grupo…";S.homeErr=false;
+  var m=document.querySelector(".msg");if(m)m.textContent=S.homeMsg;
+  var p=S.mode==="sb"
+    ?sbLoad(code).then(function(r){return r.exists?{name:r.name,scores:r.scores}:null})
+    :S.db.doc("rooms/"+code).get().then(function(snap){return snap.exists?{name:(snap.data()||{}).name,scores:null}:null});
+  timeout(p,12000).then(function(room){
+    S.joining=false;
+    if(!room){
+      S.pending=null;S.homeMsg="No encontré el grupo “"+code.toUpperCase()+"”. Revisa el código con quien te invitó.";S.homeErr=true;
+      if(location.hash)location.hash="";else renderHome();
+      return;
+    }
+    S.roomName=String(room.name||"Grupo").slice(0,40);
+    S.code=code;S.view="lobby";S.pending=null;S.scores=room.scores||[];S.myDocs={};S.homeMsg=null;
+    S.rankTab="ciber";
+    renderLobby();subscribe();
+  }).catch(function(e){
+    S.joining=false;S.homeMsg="No pude conectar con el grupo. "+(S.mode==="sb"?errText(e):"Inténtalo otra vez en un momento.");S.homeErr=true;S.view="home";renderHome();
+  });
+}
+function unsubAll(){S.unsubs.forEach(function(u){try{u()}catch(e){}});S.unsubs=[];clearTimeout(S.connTimer);clearInterval(S.poll);S.poll=null}
+function leaveRoom(){unsubAll();stopRound();S.code=null;S.scores=[];S.myDocs={};S.pending=null}
+function cleanScore(d,id){
+  d=d||{};
+  var t=topicById(d.topic)?d.topic:null;
+  if(!t)return null;
+  return {uid:String(d.uid||id).slice(0,200),name:String(d.name||"Jugador").slice(0,20),avatar:AVATARS.indexOf(d.avatar)>-1?d.avatar:"🐙",topic:t,
+    best:num(d.best),bestTotal:num(d.bestTotal),sum:num(d.sum),plays:num(d.plays),updatedAt:num(d.updatedAt)};
+}
+function subscribe(){
+  unsubAll();
+  if(S.mode==="sb"){
+    sbRefresh();
+    S.poll=setInterval(sbRefresh,10000);
+    return;
+  }
+  var base="rooms/"+S.code;
+  S.connTimer=setTimeout(function(){showNote("Todavía no logro actualizar el grupo. Lo que ves puede estar desactualizado.")},10000);
+  S.unsubs.push(S.db.doc(base).onSnapshot(function(s){
+    if(s.exists){S.roomName=String((s.data()||{}).name||"Grupo").slice(0,40);var t=$("#gtitle");if(t)t.textContent=S.roomName}
+  },function(){}));
+  S.unsubs.push(S.db.collection(base+"/scores").onSnapshot(function(s){
+    if(!s.metadata.fromCache){clearTimeout(S.connTimer);showNote(null)}
+    S.scores=s.docs.map(function(d){return cleanScore(d.data(),d.id)}).filter(Boolean);
+    if(S.view==="lobby"){paintTeam();paintTop()}
+    if(S.view==="results")paintRank();
+  },function(){showNote("Se perdió la conexión con el grupo. Puedes seguir jugando, pero no verás a los demás.")}));
+}
+function showNote(t){
+  var n=$("#note");if(!n)return;
+  if(!t){n.replaceChildren();return}
+  n.replaceChildren(h("p",{class:"note",role:"status"},t));
+}
+function copyText(txt,btn,label,okLabel){
+  function done(ok){if(btn){btn.textContent=ok?okLabel:"Cópialo a mano: "+txt;setTimeout(function(){if(btn)btn.textContent=label},2800)}}
+  function fallback(){
+    try{var t=h("textarea",{style:"position:fixed;opacity:0"});t.value=txt;document.body.append(t);t.select();var ok=document.execCommand("copy");t.remove();done(ok)}catch(e){done(false)}
+  }
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},fallback);return}}catch(e){}
+  fallback();
+}
+function copyCode(){copyText(S.code.toUpperCase(),$("#copy"),"Copiar código","¡Copiado!")}
+function copyLink(){copyText(location.origin+location.pathname+"#"+S.code,$("#copylink"),"Copiar enlace","¡Enlace copiado!")}
+function topbar(emoji,extra){
+  var kids=[brand(emoji),h("div",{class:"grow"})];
+  if(S.code){
+    kids.push(h("span",{class:"chip"},"Código ",h("span",{class:"code"},S.code.toUpperCase())));
+    if(S.mode==="sb")kids.push(h("button",{class:"btn ghost",type:"button",id:"copylink",onclick:copyLink},"Copiar enlace"));
+    kids.push(h("button",{class:"btn ghost",type:"button",id:"copy",onclick:copyCode},"Copiar código"));
+  }
+  if(extra)kids.push(extra);
+  return h("header",{class:"top"},kids);
+}
+
+/* ================= Lobby: elegir tema ================= */
+function renderLobby(){
+  stopRound();setTheme(null);
+  S.view="lobby";
+  var exit=h("button",{class:"btn ghost",type:"button",onclick:function(){if(S.code)location.hash="";else goHome()}},S.code?"Salir del grupo":"Volver al inicio");
+  var title=S.code?S.roomName:"Práctica en solitario";
+  app.replaceChildren(
+    topbar("🏰",exit),
+    h("div",{id:"note"}),
+    h("div",{class:"hello"},
+      h("div",null,h("h2",{id:"gtitle"},title),h("p",null,"Elige un tema: cada ronda dura 3 minutos. ¿Cuántos aciertos consigues?")),
+      h("span",{class:"team",id:"team"})),
+    h("div",{class:"tgrid"},TOPICS.map(function(t){
+      var b=getBest(t.id);
+      return h("button",{class:"tcard",type:"button",style:"--tb:"+t.pv.bg+";--ti:"+t.pv.ink+";--tc:"+t.pv.c+";--tf:"+t.pv.f,onclick:function(){renderIntro(t.id)}},
+        h("span",{class:"em","aria-hidden":"true"},t.emoji),
+        h("h3",null,t.name),
+        h("p",null,t.desc),
+        h("span",{class:"best"},b?"Tu mejor ronda: "+b.best+" aciertos":"Aún no has jugado este tema"),
+        h("span",{class:"go"},"Jugar ahora"));
+    })),
+    S.code?h("section",{class:"card toppanel"},
+      h("h2",null,"Top 5 del grupo"),
+      h("div",{class:"tabs",role:"group","aria-label":"Tema del ranking"},TOPICS.map(function(t){
+        return h("button",{class:"tab",type:"button","data-t":t.id,"aria-pressed":t.id===S.rankTab?"true":"false",onclick:function(){S.rankTab=t.id;paintTop()}},t.emoji+" "+t.name);
+      })),
+      h("div",{id:"toplist"}),
+      (S.mode==="sb"?h("p",{class:"hint"},"Para invitar: pulsa «Copiar enlace» y envíalo al equipo, o pasa el código ",h("strong",null,S.code.toUpperCase()),". Si el enlace de la web cambia, el código sigue valiendo: se escribe en «Unirme con un código»."):h("p",{class:"hint"},"Para invitar, usa el botón Compartir de arriba (el enlace ya lleva este grupo) o pasa el código ",h("strong",null,S.code.toUpperCase()),"."))):null);
+  paintTeam();paintTop();
+  if(S.code&&S.canWrite===false)showNote("Tienes acceso de solo lectura: puedes jugar, pero tus resultados no se suman al grupo.");
+}
+function paintTeam(){
+  var t=$("#team");if(!t)return;
+  if(!S.code){t.textContent="💾 Tus récords se guardan en este dispositivo";return}
+  var sum=S.scores.reduce(function(a,s){return a+s.sum},0);
+  t.textContent="🎯 El equipo lleva "+sum.toLocaleString("es-ES")+" aciertos";
+}
+function paintTop(){
+  var box=$("#toplist");if(!box)return;
+  document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-t")===S.rankTab?"true":"false")});
+  box.replaceChildren(rankList(S.rankTab));
+}
+
+/* ================= Ranking (top 5) ================= */
+function cmp(a,b){return b.best-a.best||a.bestTotal-b.bestTotal||a.updatedAt-b.updatedAt}
+function rowsFor(topic){
+  var rows=S.scores.filter(function(s){return s.topic===topic});
+  var mine=S.myDocs[topic];
+  if(mine&&S.uid){
+    var idx=rows.findIndex(function(r){return r.uid===S.uid});
+    var m=cleanScore(mine,S.uid+"_"+topic);
+    if(m){if(idx<0)rows.push(m);else if(m.updatedAt>rows[idx].updatedAt)rows[idx]=m}
+  }
+  rows.sort(cmp);return rows;
+}
+function rankRow(r,i){
+  var medals=["🥇","🥈","🥉"],me=S.uid&&r.uid===S.uid;
+  return h("li",{class:"prow"+(me?" me":"")},
+    h("span",{class:"rank"},i<3?medals[i]:String(i+1)),
+    h("span",{class:"bubble",style:"--bc:"+avBg(r.avatar),"aria-hidden":"true"},r.avatar),
+    h("div",{style:"min-width:0"},
+      h("div",{class:"pname"},r.name+(me?" (tú)":"")),
+      h("div",{class:"pmeta"},"de "+r.bestTotal+" respondidas · "+plural(r.plays,"partida","partidas"))),
+    h("span",{class:"pscore"},String(r.best)));
+}
+function rankList(topic){
+  var rows=rowsFor(topic);
+  if(!rows.length)return h("p",{class:"empty"},"Todavía nadie ha jugado este tema. ¡Sé el primero en el ranking!");
+  var ul=h("ol",{class:"list"},rows.slice(0,5).map(rankRow));
+  var mi=S.uid?rows.findIndex(function(r){return r.uid===S.uid}):-1;
+  if(mi>=5){ul.append(h("li",{class:"gap","aria-hidden":"true"},"···"));ul.append(rankRow(rows[mi],mi))}
+  return ul;
+}
+
+/* ================= Intro de ronda ================= */
+function renderIntro(id){
+  var T=topicById(id);if(!T)return;
+  S.topic=id;S.view="intro";setTheme(id);
+  var b=getBest(id);
+  app.replaceChildren(
+    topbar(T.emoji,h("button",{class:"btn ghost",type:"button",onclick:renderLobby},"Cambiar de tema")),
+    h("div",{id:"note"}),
+    h("section",{class:"card intro"},
+      h("div",{class:"bigemoji","aria-hidden":"true"},T.emoji),
+      h("h1",null,T.name),
+      h("p",null,T.desc),
+      h("ul",null,
+        h("li",null,"⏱️ Tienes 3 minutos para responder todas las preguntas que puedas."),
+        h("li",null,"✅ Cada acierto suma 1 punto. Las preguntas no se repiten dentro de la ronda."),
+        h("li",null,"⌨️ En el ordenador puedes responder con las teclas 1 a 4 o A a D."),
+        b?h("li",null,"🏅 Tu mejor ronda en este tema: "+b.best+" aciertos."):null),
+      h("button",{class:"btn big",type:"button",id:"go",onclick:function(){startRound(id)}},"¡Empezar!")));
+  var g=$("#go");if(g)g.focus();
+}
+
+/* ================= Ronda ================= */
+function stopRound(){if(R){clearInterval(R.timer);clearTimeout(R.adv);R.over=true}R=null}
+function startRound(id){
+  var T=topicById(id);stopRound();
+  R={t:T,deck:shuffle(T.bank.map(function(_,i){return i})),i:0,correct:0,answered:0,locked:true,q:null,opts:[],missed:[],over:false,
+    deadline:Date.now()+ROUND*1000,timer:null,adv:null};
+  S.view="quiz";
+  var me=R;
+  app.replaceChildren(
+    topbar(T.emoji,h("button",{class:"btn ghost",type:"button",onclick:function(){renderLobby()}},"Abandonar ronda")),
+    h("div",{class:"gamewrap"},
+      h("div",{class:"timer",id:"timer",role:"timer","aria-label":"Tiempo restante"},
+        h("span",{class:"tnum",id:"tnum"},mmss(ROUND)),h("div",{class:"tbar"},h("div",{class:"tfill",id:"tfill"}))),
+      h("section",{class:"card",id:"card","aria-label":"Pregunta"},
+        h("div",{class:"stats"},h("span",{class:"pill",id:"s-ok"}),h("span",{class:"pill",id:"s-tot"})),
+        h("div",{id:"qbox"}))));
+  nextQ();
+  R.timer=setInterval(function(){if(R===me)tick()},250);
+}
+function tick(){
+  var left=Math.max(0,Math.ceil((R.deadline-Date.now())/1000));
+  $("#tnum").textContent=mmss(left);
+  $("#tfill").style.width=Math.max(0,(R.deadline-Date.now())/(ROUND*10))+"%";
+  var t=$("#timer");t.classList.toggle("warn",left<=30&&left>10);t.classList.toggle("danger",left<=10);
+  if(left<=0)endRound();
+}
+function nextQ(){
+  if(!R||R.over)return;
+  clearTimeout(R.adv);
+  if(R.i>=R.deck.length){R.deck=shuffle(R.t.bank.map(function(_,i){return i}));R.i=0}
+  var q=R.t.bank[R.deck[R.i++]];
+  R.q=q;R.opts=shuffle([{t:q.a,ok:true}].concat(q.w.map(function(t){return {t:t,ok:false}})));
+  R.locked=false;
+  var box=$("#qbox");
+  box.replaceChildren(
+    h("p",{class:"qtext",id:"qtext"},q.q),
+    h("div",{class:"opts",role:"group","aria-labelledby":"qtext"},R.opts.map(function(o,i){
+      return h("button",{class:"opt",type:"button",onclick:function(){answer(i)}},h("span",{class:"k","aria-hidden":"true"},"ABCD"[i]),h("span",null,o.t));
+    })),
+    h("div",{class:"fb",id:"fb","aria-live":"polite"}));
+  paintStats();
+}
+function paintStats(){
+  $("#s-ok").textContent="✅ "+R.correct+" aciertos";
+  $("#s-tot").textContent="❓ "+R.answered+" respondidas";
+}
+function answer(i){
+  if(!R||R.over||R.locked)return;
+  R.locked=true;
+  var me=R,ok=R.opts[i].ok,q=R.q;
+  document.querySelectorAll(".opt").forEach(function(b,j){
+    b.disabled=true;
+    if(me.opts[j].ok){b.classList.add("ok");b.append(h("span",{"aria-label":"correcta"},"✅"))}
+    else if(j===i){b.classList.add("bad");b.append(h("span",{"aria-label":"incorrecta"},"❌"))}
+    else b.classList.add("dim");
+  });
+  R.answered++;
+  var fb=$("#fb");
+  if(ok){
+    R.correct++;
+    var c=$("#card"),p=h("span",{class:"pop","aria-hidden":"true"},"+1");c.append(p);setTimeout(function(){p.remove()},1100);
+    fb.replaceChildren(h("div",{class:"fbcard"},h("strong",null,["¡Correcto!","¡Eso es!","¡Bien hecho!","¡Exacto!"][R.answered%4])));
+    R.adv=setTimeout(function(){if(R===me)nextQ()},900);
+  }else{
+    R.missed.push({q:q.q,a:q.a});
+    fb.replaceChildren(h("div",{class:"fbcard miss"},
+      h("strong",null,"Esta vez no"),
+      h("p",null,"Correcta: "+q.a),
+      q.e?h("p",null,q.e):null,
+      h("button",{class:"btn c1",type:"button",id:"next",onclick:function(){if(R===me)nextQ()}},"Siguiente")));
+    var nb=$("#next");if(nb)nb.focus({preventScroll:true});
+    R.adv=setTimeout(function(){if(R===me)nextQ()},3600);
+  }
+  paintStats();
+}
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA")return;
+  if(S.view!=="quiz"||!R||R.locked||R.over)return;
+  var k=e.key.toLowerCase(),idx="1234".indexOf(k);if(idx<0)idx="abcd".indexOf(k);
+  if(idx>-1&&R.opts[idx]){e.preventDefault();answer(idx)}
+});
+
+/* ================= Fin de ronda y resultados ================= */
+function endRound(){
+  if(!R||R.over)return;
+  clearInterval(R.timer);clearTimeout(R.adv);R.over=true;
+  var res={topic:R.t.id,correct:R.correct,answered:R.answered,missed:R.missed};
+  var prev=getBest(res.topic);
+  S.record=res.correct>0&&(!prev||res.correct>prev.best);
+  if(!prev||res.correct>prev.best||(res.correct===prev.best&&res.answered<prev.total))setBest(res.topic,res.correct,res.answered);
+  S.last=res;S.view="results";
+  renderResults();
+  if(res.correct>=10||S.record)burst(34);
+  saveResult(res).then(function(){if(S.view==="results")paintRank()},function(e){
+    showNote("No pude guardar tu resultado en el grupo"+(S.mode==="sb"?" ("+errText(e)+")":"")+". Tu récord sí queda guardado en este dispositivo.");
+  });
+  R=null;
+}
+function saveResult(res){
+  if(!S.code||!S.uid||S.canWrite===false)return Promise.resolve(null);
+  if(S.mode==="sb")return sbSave(S.code,res).then(function(){return sbRefresh()});
+  if(!S.db)return Promise.resolve(null);
+  var ref=S.db.doc("rooms/"+S.code+"/scores/"+S.uid+"_"+res.topic);
+  return timeout(ref.get(),8000).catch(function(){return null}).then(function(snap){
+    var old=snap&&snap.exists?(snap.data()||{}):null;
+    var ob=old?num(old.best):-1,ot=old?num(old.bestTotal):0;
+    var better=!old||res.correct>ob||(res.correct===ob&&res.answered<ot);
+    var doc={uid:S.uid,name:S.name.trim().slice(0,20)||"Jugador",avatar:S.avatar,topic:res.topic,
+      best:better?res.correct:ob,bestTotal:better?res.answered:ot,
+      sum:(old?num(old.sum):0)+res.correct,plays:(old?num(old.plays):0)+1,last:res.correct,lastTotal:res.answered,updatedAt:Date.now()};
+    S.myDocs[res.topic]=doc;
+    return ref.set(doc);
+  });
+}
+function verdict(c){
+  if(c>=22)return "🏆 ¡Leyenda del tema!";
+  if(c>=16)return "🌟 ¡Crack! Gran ronda.";
+  if(c>=10)return "👏 ¡Muy bien! Buen ritmo.";
+  if(c>=5)return "🙂 No está mal, ¡a por más!";
+  return "🌱 Buen comienzo: la práctica hace al maestro.";
+}
+function renderResults(){
+  var res=S.last,T=topicById(res.topic);
+  S.view="results";
+  var pct=res.answered?Math.round(res.correct/res.answered*100):0;
+  var prev=getBest(res.topic);
+  var again=h("button",{class:"btn big",type:"button",onclick:function(){renderIntro(res.topic)}},"Jugar otra vez");
+  var other=h("button",{class:"btn ghost",type:"button",onclick:renderLobby},"Elegir otro tema");
+  var left=h("section",{class:"card score","aria-label":"Tu resultado"},
+    h("div",{style:"font-size:2.4rem","aria-hidden":"true"},T.emoji),
+    h("h2",null,"¡Se acabó el tiempo!"),
+    h("div",{class:"big",id:"bignum"},String(res.correct)),
+    h("div",{class:"of"},"aciertos de "+res.answered+" respondidas"),
+    h("div",{class:"acc",role:"img","aria-label":pct+" por ciento de acierto"},h("i",{id:"accbar"})),
+    h("div",{class:"of"},pct+" % de acierto"),
+    S.record?h("span",{class:"badge"},"🏅 ¡Nuevo récord personal!"):(prev?h("span",{class:"pill",style:"margin-top:10px"},"Tu mejor ronda: "+prev.best+" aciertos"):null),
+    h("p",{style:"font-weight:800;margin:12px 0 0"},verdict(res.correct)),
+    res.missed.length?h("details",{class:"review"},
+      h("summary",null,"Repasa lo que fallaste ("+res.missed.length+")"),
+      h("ul",null,res.missed.slice(0,12).map(function(m){return h("li",null,m.q+" → "+m.a)}))):null,
+    h("div",{class:"actions"},again,other));
+  var right=S.code?h("section",{class:"card","aria-label":"Ranking"},
+      h("h2",null,"Top 5 · "+T.name),
+      h("div",{id:"ranklist"}),
+      h("p",{class:"hint"},"Cuenta tu mejor ronda en cada tema. Si empatas, gana quien haya respondido con menos fallos.")):
+    h("section",{class:"card","aria-label":"Modo solo"},
+      h("h2",null,"Estás practicando solo"),
+      h("p",null,"Tu récord se guarda en este dispositivo. Crea un grupo y comparte el enlace con tu equipo para ver el top 5 y competir."),
+      h("button",{class:"btn c3",type:"button",onclick:goHome},"Crear un grupo"));
+  app.replaceChildren(
+    topbar(T.emoji,h("button",{class:"btn ghost",type:"button",onclick:function(){if(S.code)location.hash="";else goHome()}},S.code?"Salir del grupo":"Inicio")),
+    h("div",{id:"note"}),
+    h("div",{class:"results"},left,right));
+  if(S.code)paintRank();
+  setTimeout(function(){var a=$("#accbar");if(a)a.style.width=pct+"%"},60);
+}
+function paintRank(){
+  var box=$("#ranklist");if(!box||!S.last)return;
+  box.replaceChildren(rankList(S.last.topic));
+}
+
+/* ================= Efectos ================= */
+var toastT;
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove("show")},4200)}
+function burst(n){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var cols=["#F2476E","#FFB800","#12B28F","#6C4DF6","#2BA8F5"];
+  var box=h("div",{class:"confetti","aria-hidden":"true"});
+  for(var i=0;i<n;i++){
+    var s=document.createElement("i");
+    s.style.left=Math.random()*100+"%";s.style.background=cols[i%cols.length];
+    s.style.animationDelay=(Math.random()*.4)+"s";s.style.setProperty("--dx",(Math.random()*160-80)+"px");
+    box.append(s);
+  }
+  document.body.append(box);setTimeout(function(){box.remove()},3400);
+}
+
+/* ================= Arranque ================= */
+setTheme(null);
+renderHome();
+initCaps();
+route();
+})();
+</script>
+</body>
+</html>
